@@ -1,0 +1,620 @@
+
+/* =========================================
+   ACHIEVEMENTS SECTION
+========================================= */
+
+.achievements-section {
+    width: 100%;
+    padding: 90px 6%;
+    background: #0d1b2e;
+    overflow: hidden;
+}
+
+.achievements-section .container {
+    max-width: 1300px;
+    margin: auto;
+}
+
+
+/* =========================================
+   MAIN HEADING
+========================================= */
+
+.achievement-heading {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 65px;
+}
+
+.achievement-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 20px;
+    border-radius: 30px;
+
+    color: #83bbff;
+    background: rgba(22, 115, 201, .12);
+    border: 1px solid rgba(22, 115, 201, .35);
+
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+}
+
+.achievement-heading h2 {
+    /* font-family: 'Outfit', sans-serif; */
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 400;
+    color: #ffffff;
+    margin: 20px 0 15px;
+}
+
+.achievement-heading h2 span {
+    color: #1673c9;
+}
+
+.achievement-heading > p {
+    color: #b8c6d8;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.achievement-heading h3 {
+    color: #d7e6f6;
+    font-size: 18px;
+    font-weight: 400;
+    margin-top: 25px;
+}
+
+.heading-divider {
+    width: 75px;
+    height: 3px;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #2677d4, #83bbff);
+    margin: 20px auto;
+}
+
+
+/* =========================================
+   SUBHEADINGS
+========================================= */
+
+.achievement-subheading {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 30px;
+}
+
+.subheading-icon {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+    background: #1673c9;
+    color: #ffffff;
+    font-size: 23px;
+}
+
+.achievement-subheading h3 {
+    color: #ffffff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.achievement-subheading p {
+    color: #9eb2c9;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   MEDAL GRID
+========================================= */
+
+.medal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 27px;
+    align-items: stretch;
+    margin-bottom: 80px;
+}
+
+
+/* =========================================
+   MEDAL CARD
+========================================= */
+
+.medal-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e5eaf0;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+
+    opacity: 0;
+    transform: translateY(30px);
+
+    transition:
+        opacity .6s ease,
+        transform .4s ease,
+        box-shadow .4s ease,
+        border-color .4s ease;
+}
+
+.medal-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.medal-card.show:hover {
+    transform: translateY(-9px);
+    border-color: #1673c9;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .25);
+}
+
+
+/* =========================================
+   MEDAL IMAGE
+========================================= */
+
+.medal-image {
+    height: 230px;
+    position: relative;
+    overflow: hidden;
+    background: #dce6f0;
+}
+
+.medal-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.medal-card:hover .medal-image img {
+    transform: scale(1.1);
+}
+
+.medal-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(7, 20, 36, .55),
+        transparent 65%
+    );
+    pointer-events: none;
+}
+
+
+/* =========================================
+   GOLD & SILVER BADGES
+========================================= */
+
+.medal-badge {
+    position: absolute;
+    z-index: 2;
+    top: 17px;
+    left: 17px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 9px 15px;
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.medal-badge.gold {
+    color: #795000;
+    background: linear-gradient(135deg, #ffe7a3, #f5bd42);
+    border: 1px solid #e5ad36;
+}
+
+.medal-badge.silver {
+    color: #40516a;
+    background: linear-gradient(135deg, #f5f7fa, #bfcbd8);
+    border: 1px solid #aab7c6;
+}
+
+
+/* YEAR */
+
+.medal-year {
+    position: absolute;
+    z-index: 2;
+    bottom: 15px;
+    right: 18px;
+
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   MEDAL CONTENT
+========================================= */
+
+.medal-content {
+    padding: 25px;
+}
+
+.achievement-type {
+    color: #1673c9;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.medal-content h4 {
+    color: #102f50;
+    font-family: 'Outfit', sans-serif;
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+.medal-content p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.9;
+    min-height: 73px;
+}
+
+.medal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-top: 1px solid #e8edf3;
+    padding-top: 16px;
+    margin-top: 18px;
+
+    color: #1673c9;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.medal-footer span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.medal-footer > i {
+    transition: transform .3s ease;
+}
+
+.medal-card:hover .medal-footer > i {
+    transform: translateX(5px);
+}
+
+
+/* =========================================
+   CATEGORY HEADING
+========================================= */
+
+.category-heading {
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   CATEGORY GRID
+========================================= */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+
+/* =========================================
+   CATEGORY CARD
+========================================= */
+
+.category-card {
+    position: relative;
+    background: #ffffff;
+
+    padding: 30px;
+    border-radius: 16px;
+
+    border: 1px solid #e5eaf0;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+
+    overflow: hidden;
+
+    opacity: 0;
+    transform: translateY(30px);
+
+    transition:
+        opacity .6s ease,
+        transform .4s ease,
+        box-shadow .4s ease,
+        border-color .4s ease;
+}
+
+.category-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.category-card.show:hover {
+    transform: translateY(-7px);
+    border-color: #1673c9;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .25);
+}
+
+
+/* =========================================
+   CATEGORY TOP
+========================================= */
+
+.category-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.category-icon {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: #eaf3fc;
+    color: #1673c9;
+
+    font-size: 25px;
+
+    transition: all .35s ease;
+}
+
+.category-card:hover .category-icon {
+    background: #1673c9;
+    color: #ffffff;
+    transform: rotate(-7deg);
+}
+
+.category-number {
+    color: #dbe6f1;
+    font-family: 'Outfit', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   CATEGORY TITLE & DESCRIPTION
+========================================= */
+
+.category-card h4 {
+    font-family: 'Outfit', sans-serif;
+    color: #102f50;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.category-card > p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   CATEGORY BULLET POINTS
+========================================= */
+
+.category-card ul {
+    list-style: none;
+    padding: 18px 0;
+    border-top: 1px solid #e8edf3;
+}
+
+.category-card ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.6;
+
+    margin-bottom: 12px;
+}
+
+.category-card ul li:last-child {
+    margin-bottom: 0;
+}
+
+.category-card ul li i {
+    color: #1673c9;
+    font-size: 13px;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   CATEGORY BOTTOM
+========================================= */
+
+.category-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-top: 1px solid #e8edf3;
+    padding-top: 17px;
+
+    color: #1673c9;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.category-bottom i {
+    transition: transform .3s ease;
+}
+
+.category-card:hover .category-bottom i {
+    transform: translateX(5px);
+}
+
+
+/* =========================================
+   SCROLL ANIMATION
+========================================= */
+
+@keyframes achievementFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .achievements-section {
+        padding: 75px 4%;
+    }
+
+    .medal-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .achievements-section {
+        padding: 60px 5%;
+    }
+
+    .achievement-heading {
+        margin-bottom: 45px;
+    }
+
+    .achievement-heading h2 {
+        font-size: 33px;
+    }
+
+    .achievement-heading > p {
+        font-size: 13px;
+    }
+
+    .achievement-subheading {
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+    .subheading-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 19px;
+    }
+
+    .achievement-subheading h3 {
+        font-size: 21px;
+    }
+
+    .achievement-subheading p {
+        font-size: 12px;
+    }
+
+    .medal-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin-bottom: 60px;
+    }
+
+    .medal-image {
+        height: 220px;
+    }
+
+    .medal-content {
+        padding: 22px;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .category-card {
+        padding: 23px;
+    }
+
+    .category-card h4 {
+        font-size: 20px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .medal-card,
+    .category-card {
+        opacity: 1;
+        transform: none;
+    }
+
+}

@@ -1,0 +1,20 @@
+{
+  "name": "KDKCE | Department Of Computer Application",
+  "short_name": "KDKCE-DCA",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "./assets/images/fav/kdk256.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/images/fav/kdk512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

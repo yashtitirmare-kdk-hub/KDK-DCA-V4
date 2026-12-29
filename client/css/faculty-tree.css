@@ -1,0 +1,784 @@
+/* ==========================================================================
+   KDK COLLEGE — INTERACTIVE FACULTY ORGANIZATIONAL TREE
+   Compact cards, staggered 3-branch hierarchical tree, animated SVG branches,
+   and viewport-fixed background restricted strictly to #faculty.
+   ========================================================================== */
+
+.faculty-section {
+  position: relative;
+  padding: 96px 5% 100px;
+  color: #ffffff;
+  background-color: #0b192f;
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* Fixed-Within-Section Parallax Background (clipped strictly to #faculty) */
+.faculty-bg-clip {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0);
+  -webkit-clip-path: inset(0);
+  z-index: -2;
+  pointer-events: none;
+}
+
+.faculty-parallax-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  background-image: url('https://images.shiksha.com/mediadata/images/1745957615phpNwkHCF.jpeg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  will-change: transform;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.faculty-parallax-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(9, 20, 38, 0.74) 0%,
+      rgba(14, 30, 56, 0.58) 50%,
+      rgba(9, 20, 38, 0.78) 100%
+    ),
+    radial-gradient(circle at 18% 20%, rgba(38, 119, 212, 0.24), transparent 46%),
+    radial-gradient(circle at 82% 78%, rgba(131, 187, 255, 0.16), transparent 46%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.faculty-container {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  z-index: 2;
+}
+
+/* Section Header */
+.faculty-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 44px;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faculty-header.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.faculty-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: rgba(23, 105, 194, 0.28);
+  border: 1px solid rgba(131, 187, 255, 0.42);
+  color: #93c5fd;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.faculty-title {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.18;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.faculty-title span {
+  color: #83bbff;
+}
+
+.faculty-divider {
+  width: 0;
+  height: 3px;
+  margin: 15px auto;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2677d4, #83bbff);
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.faculty-header.is-visible .faculty-divider {
+  width: 88px;
+}
+
+.faculty-subtitle {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #dbe8f8;
+}
+
+/* ==========================================================================
+   ORGANIZATIONAL TREE SPINE (LEVELS 1 - 3)
+   ========================================================================== */
+.faculty-tree {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.faculty-level {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 2;
+}
+
+/* Vertical Animated Connector Segments */
+.faculty-connector {
+  position: relative;
+  width: 24px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.faculty-connector-svg {
+  width: 24px;
+  height: 100%;
+  overflow: visible;
+}
+
+.faculty-connector-line {
+  stroke: rgba(131, 187, 255, 0.88);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  fill: none;
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--conn-delay, 0ms);
+}
+
+.faculty-connector.is-drawn .faculty-connector-line {
+  stroke-dashoffset: 0;
+}
+
+.faculty-connector-dot {
+  fill: #83bbff;
+  stroke: #0b192f;
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.3);
+  transition: opacity 0.3s ease var(--dot-delay, 160ms),
+              transform 0.3s ease var(--dot-delay, 160ms);
+}
+
+.faculty-connector.is-drawn .faculty-connector-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Department Junction Pill */
+.faculty-dept-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(23, 105, 194, 0.94), rgba(16, 37, 68, 0.96));
+  border: 1px solid rgba(131, 187, 255, 0.52);
+  box-shadow: 0 10px 24px rgba(7, 17, 33, 0.38), 0 0 0 3px rgba(131, 187, 255, 0.12);
+  color: #ffffff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(12px) scale(0.95);
+  transition: opacity 0.48s ease var(--node-delay, 0ms),
+              transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--node-delay, 0ms);
+}
+
+.faculty-dept-node.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.faculty-dept-node-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #83bbff;
+  box-shadow: 0 0 8px #83bbff;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   COMPACT PROFILE CARDS (EXECUTIVE, HOD & FACULTY)
+   ========================================================================== */
+.faculty-node {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.faculty-profile-card {
+  position: relative;
+  width: 216px;
+  min-height: 178px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 13px 12px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.97);
+  color: #101d33;
+  border: 1px solid rgba(131, 187, 255, 0.36);
+  box-shadow: 0 14px 32px rgba(6, 15, 30, 0.28);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  opacity: 0;
+  transform: translateY(20px) scale(0.96);
+  transition:
+    opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1) var(--node-delay, 0ms),
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1) var(--node-delay, 0ms),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.faculty-profile-card.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Animated gradient border highlight */
+.faculty-profile-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  padding: 2px;
+  background: linear-gradient(135deg, #1769c2, #60a5fa, #101d33, #2677d4);
+  background-size: 240% 240%;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+
+.faculty-profile-card:hover {
+  border-color: transparent;
+  box-shadow: 0 20px 42px rgba(6, 15, 30, 0.42), 0 0 22px rgba(96, 165, 250, 0.24);
+}
+
+.faculty-profile-card:hover::before {
+  opacity: 1;
+  animation: facultyBorderGlow 3s linear infinite;
+}
+
+@keyframes facultyBorderGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Executive Cards (Principal / Vice Principal) */
+.faculty-profile-card--executive {
+  width: 248px;
+  min-height: 142px;
+  padding: 14px 16px 13px;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
+  border-top: 3px solid #1769c2;
+}
+
+/* HOD Card (Prominent above branches) */
+.faculty-profile-card--hod {
+  width: 274px;
+  min-height: 192px;
+  padding: 16px 18px 15px;
+  background: linear-gradient(180deg, #ffffff 0%, #edf4ff 100%);
+  border-top: 4px solid #2677d4;
+  box-shadow: 0 18px 44px rgba(6, 15, 30, 0.34), 0 0 0 3px rgba(131, 187, 255, 0.2);
+}
+
+/* Compact Circular Avatar Frame */
+.faculty-avatar-wrap {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: linear-gradient(135deg, #1769c2, #83bbff);
+  margin-bottom: 8px;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(23, 105, 194, 0.22);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease;
+}
+
+.faculty-profile-card--executive .faculty-avatar-wrap {
+  width: 54px;
+  height: 54px;
+}
+
+.faculty-profile-card--hod .faculty-avatar-wrap {
+  width: 68px;
+  height: 68px;
+}
+
+.faculty-profile-card:hover .faculty-avatar-wrap {
+  transform: scale(1.08);
+  box-shadow: 0 10px 22px rgba(23, 105, 194, 0.34);
+}
+
+.faculty-avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #eaf3ff;
+  border: 2px solid #ffffff;
+}
+
+.faculty-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 16%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faculty-profile-card:hover .faculty-photo {
+  transform: scale(1.1);
+}
+
+.faculty-initials {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #101d33 0%, #1769c2 100%);
+  color: #ffffff;
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+/* Badges & Compact Text */
+.faculty-role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: #eaf3ff;
+  color: #1769c2;
+  border: 1px solid rgba(23, 105, 194, 0.22);
+  margin-bottom: 6px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.faculty-profile-card--executive .faculty-role-badge {
+  background: #101d33;
+  color: #ffffff;
+  border-color: #101d33;
+}
+
+.faculty-profile-card--hod .faculty-role-badge {
+  background: #1769c2;
+  color: #ffffff;
+  border-color: #1769c2;
+}
+
+.faculty-profile-card:hover .faculty-role-badge {
+  background: #1769c2;
+  color: #ffffff;
+}
+
+.faculty-name {
+  margin: 0 0 3px;
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #101d33;
+  word-break: break-word;
+}
+
+.faculty-profile-card--executive .faculty-name {
+  font-size: 15px;
+}
+
+.faculty-profile-card--hod .faculty-name {
+  font-size: 16.5px;
+}
+
+.faculty-dept {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: #2677d4;
+  margin-bottom: 4px;
+}
+
+.faculty-meta-line {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  line-height: 1.3;
+  color: #475569;
+  font-weight: 600;
+}
+
+.faculty-subject {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  line-height: 1.3;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   LEVEL 4: STAGGERED 3-BRANCH TREE LAYOUT + ANIMATED SVG BRANCHES
+   ========================================================================== */
+.faculty-branch-stage {
+  position: relative;
+  width: 100%;
+  padding-top: 48px;
+  z-index: 2;
+}
+
+.faculty-branches-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.faculty-branch-path {
+  fill: none;
+  stroke: rgba(131, 187, 255, 0.82);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--branch-delay, 0ms);
+}
+
+.faculty-branch-hub {
+  fill: #83bbff;
+  stroke: #0b192f;
+  stroke-width: 1.8;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.4);
+  transition: opacity 0.35s ease var(--hub-delay, 400ms),
+              transform 0.35s ease var(--hub-delay, 400ms);
+}
+
+.faculty-branch-stage.is-drawn .faculty-branch-hub {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.faculty-branch-hub--card {
+  fill: #ffffff;
+  stroke: #3892f3;
+  stroke-width: 2.2;
+}
+
+/* 3 Branch Columns on Desktop */
+.faculty-branches-columns {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.faculty-branch-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-left: 14px;
+}
+
+/* Intentional organic vertical offset between Left, Center, Right branches */
+.faculty-branch-col--left {
+  margin-top: 0;
+}
+
+.faculty-branch-col--center {
+  margin-top: 52px;
+}
+
+.faculty-branch-col--right {
+  margin-top: 18px;
+}
+
+.faculty-branch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 26px;
+  margin-bottom: 14px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(23, 105, 194, 0.3);
+  border: 1px solid rgba(131, 187, 255, 0.36);
+  color: #bfe0ff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.faculty-branch-node {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  margin-left: var(--twig-x, 38px);
+  margin-top: var(--twig-y, 20px);
+}
+
+.faculty-branch-node:first-of-type {
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE TREE BREAKPOINTS
+   ========================================================================== */
+
+/* Compact Laptop: 1024px - 1240px */
+@media (max-width: 1240px) {
+  .faculty-branches-columns {
+    gap: 14px;
+  }
+
+  .faculty-branch-col {
+    padding-left: 8px;
+  }
+
+  .faculty-profile-card {
+    width: 200px;
+    min-height: 174px;
+  }
+
+  .faculty-branch-node {
+    margin-left: clamp(22px, calc(var(--twig-x, 36px) * 0.55), 54px);
+  }
+}
+
+/* Tablet: 768px - 1023px (2 balanced staggered branches side-by-side + center bottom) */
+@media (max-width: 1023px) {
+  .faculty-section {
+    padding: 82px 5% 86px;
+  }
+
+  .faculty-branches-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .faculty-branch-col--left {
+    order: 1;
+  }
+
+  .faculty-branch-col--right {
+    order: 2;
+  }
+
+  .faculty-branch-col--center {
+    order: 3;
+    grid-column: 1 / -1;
+    align-items: center;
+    padding-left: 0;
+    margin-top: 12px;
+  }
+
+  .faculty-branch-col--center .faculty-branch-label {
+    margin-left: 0;
+  }
+
+  .faculty-branch-col--center .faculty-branch-nodes-sub {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .faculty-branch-col--center .faculty-branch-node {
+    margin-left: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  .faculty-profile-card {
+    width: 196px;
+  }
+}
+
+/* Mobile Vertical Hierarchy Tree: <= 767px */
+@media (max-width: 767px) {
+  .faculty-section {
+    padding: 68px 5% 74px;
+  }
+
+  .faculty-header {
+    margin-bottom: 34px;
+  }
+
+  .faculty-connector {
+    height: 30px;
+  }
+
+  .faculty-dept-node {
+    font-size: 10px;
+    padding: 7px 14px;
+    letter-spacing: 1.2px;
+  }
+
+  .faculty-branch-stage {
+    padding-top: 26px;
+    padding-left: 26px;
+  }
+
+  .faculty-branches-svg {
+    display: none;
+  }
+
+  /* Continuous vertical tree spine on mobile */
+  .faculty-branch-stage::before {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 0;
+    bottom: 22px;
+    width: 2px;
+    background: linear-gradient(180deg, #83bbff 0%, rgba(131, 187, 255, 0.35) 100%);
+  }
+
+  .faculty-branches-columns {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .faculty-branch-col,
+  .faculty-branch-col--left,
+  .faculty-branch-col--center,
+  .faculty-branch-col--right {
+    margin-top: 0;
+    padding-left: 0;
+    align-items: stretch;
+  }
+
+  .faculty-branch-label {
+    margin-left: 14px;
+    margin-bottom: 10px;
+    align-self: flex-start;
+  }
+
+  .faculty-branch-col--center .faculty-branch-nodes-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .faculty-branch-node {
+    margin-left: 0 !important;
+    margin-top: 14px !important;
+    width: 100%;
+  }
+
+  .faculty-branch-node:first-of-type {
+    margin-top: 0 !important;
+  }
+
+  /* Horizontal tick connecting vertical spine to card */
+  .faculty-branch-node::before {
+    content: "";
+    position: absolute;
+    left: -15px;
+    top: 50%;
+    width: 15px;
+    height: 2px;
+    background: rgba(131, 187, 255, 0.8);
+  }
+
+  .faculty-branch-node::after {
+    content: "";
+    position: absolute;
+    left: -19px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #83bbff;
+    border: 2px solid #0b192f;
+  }
+
+  .faculty-profile-card,
+  .faculty-profile-card--executive,
+  .faculty-profile-card--hod {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    min-height: 160px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faculty-header,
+  .faculty-divider,
+  .faculty-dept-node,
+  .faculty-profile-card,
+  .faculty-connector-line,
+  .faculty-connector-dot,
+  .faculty-branch-path,
+  .faculty-branch-hub {
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

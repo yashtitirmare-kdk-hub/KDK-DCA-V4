@@ -1,0 +1,956 @@
+
+/* ==========================================
+   GLOBAL
+========================================== */
+/* 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: #0d1b2e;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1300px;
+    margin: auto;
+} */
+
+
+/* ==========================================
+   SCROLL ANIMATION
+========================================== */
+
+.mca-topper-section .topper-heading,
+.mca-topper-section .topper-card,
+.mca-rank-section .rank-card,
+.additional-rank-section .rank-card,
+.additional-rank-section .other-rank-heading {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .7s ease;
+}
+
+.mca-topper-section .topper-heading.show,
+.mca-topper-section .topper-card.show,
+.mca-rank-section .rank-card.show,
+.additional-rank-section .rank-card.show,
+.additional-rank-section .other-rank-heading.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ==========================================
+   SECTION 1: GOLD MEDALIST
+========================================== */
+
+.mca-topper-section {
+    padding: 90px 6%;
+    background: #0d1b2e;
+    overflow: hidden;
+}
+
+.mca-topper-section .container {
+    max-width: 1150px;
+}
+
+.topper-heading {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 55px;
+}
+
+.topper-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 20px;
+    border-radius: 30px;
+    color: #f5c75e;
+    background: rgba(245,199,94,.10);
+    border: 1px solid rgba(245,199,94,.3);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 1.6px;
+}
+
+.topper-heading h2 {
+    font-size: clamp(32px,4vw,46px);
+    color: #fff;
+    margin: 20px 0 15px;
+}
+
+.topper-heading h2 span {
+    color: #e9b94e;
+}
+
+.topper-heading p {
+    color: #aebed1;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.topper-divider {
+    width: 0;
+    height: 3px;
+    margin: 20px auto;
+    background: linear-gradient(90deg,#d99d27,#ffe49a);
+    border-radius: 20px;
+    transition: width .8s ease .2s;
+}
+
+.topper-heading.show .topper-divider {
+    width: 75px;
+}
+
+
+/* TOPPER CARD */
+
+.topper-card {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(245,199,94,.4);
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+.topper-card.show:hover {
+    box-shadow: 0 25px 70px rgba(0,0,0,.35);
+}
+
+
+/* IMAGE */
+
+.topper-image-area {
+    position: relative;
+    min-height: 530px;
+    background: linear-gradient(145deg,#142c48,#0d1b2e);
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gold-decoration {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 2px solid rgba(245,199,94,.25);
+    border-radius: 50%;
+    box-shadow: 0 0 0 20px rgba(245,199,94,.04),
+                0 0 0 40px rgba(245,199,94,.03);
+    animation: goldPulse 4s ease-in-out infinite;
+}
+
+.topper-image {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 340px;
+    height: 410px;
+    overflow: hidden;
+    border-radius: 170px 170px 20px 20px;
+    border: 5px solid #e9b94e;
+    box-shadow: 0 15px 35px rgba(0,0,0,.35);
+}
+
+.topper-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.topper-card:hover .topper-image img {
+    transform: scale(1.07);
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,rgba(5,17,31,.9),transparent 55%);
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 25px;
+    left: 20px;
+    right: 20px;
+    text-align: center;
+    color: #fff;
+}
+
+.image-caption span {
+    display: block;
+    color: #f5ce73;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 7px;
+}
+
+.image-caption h3 {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.gold-medal-icon {
+    position: absolute;
+    z-index: 3;
+    top: 55px;
+    right: 35px;
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #795000;
+    background: linear-gradient(135deg,#fff0b4,#e9b94e);
+    border: 3px solid #fff;
+    font-size: 27px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.25);
+    animation: medalFloat 3s ease-in-out infinite;
+}
+
+
+/* CONTENT */
+
+.topper-content {
+    padding: 45px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.achievement-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 8px 15px;
+    background: #fff5dc;
+    color: #a36b05;
+    border: 1px solid #f1d58e;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.topper-name {
+    color: #102f50;
+    font-size: clamp(28px,3vw,38px);
+    margin: 20px 0 7px;
+}
+
+.topper-description {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.rank-highlight {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 25px 0;
+    padding: 17px 20px;
+    background: linear-gradient(110deg,#fff8e6,#fffdf6);
+    border: 1px solid #f1d58e;
+    border-radius: 12px;
+}
+
+.rank-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#e9b94e,#ffe49a);
+    color: #795000;
+    font-size: 24px;
+}
+
+.rank-highlight span {
+    color: #a0782c;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 1.2px;
+}
+
+.rank-highlight h4 {
+    color: #8c5e0a;
+    font-size: 27px;
+    margin-top: 4px;
+}
+
+.rank-highlight h4 small {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* TOPPER STATS */
+
+.topper-stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.stat-box {
+    padding: 17px 10px;
+    text-align: center;
+    background: #f4f8fc;
+    border: 1px solid #e4edf6;
+    border-radius: 12px;
+    transition: .3s ease;
+}
+
+.stat-box:hover {
+    background: #eaf3fc;
+    border-color: #1673c9;
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    color: #1673c9;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.stat-box span {
+    display: block;
+    color: #718096;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.stat-box h4 {
+    color: #102f50;
+    font-size: 22px;
+}
+
+
+/* FOOTER */
+
+.topper-footer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 1px solid #e7edf3;
+}
+
+.footer-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf3fc;
+    color: #1673c9;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.topper-footer h5 {
+    color: #102f50;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.topper-footer p {
+    color: #718096;
+    font-size: 15px;
+}
+
+.gold-recognition {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 22px;
+    padding: 12px;
+    background: linear-gradient(90deg,#fff4d2,#fffaed);
+    color: #93660d;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .8px;
+}
+
+
+/* ==========================================
+   SECTION 2: MCA RANK HOLDERS
+========================================== */
+
+.mca-rank-section {
+    background: #0d1b2e;
+    padding: 70px 6% 90px;
+    overflow: hidden;
+}
+
+.mca-rank-section .container {
+    max-width: 1300px;
+}
+
+.rank-section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.rank-section-heading h2 {
+    color: #fff;
+    font-size: 32px;
+}
+
+.rank-section-heading h2 span {
+    color: #e9b94e;
+}
+
+.rank-section-heading p {
+    color: #aebed1;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.batch-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    color: #c7d8ea;
+    background: rgba(22,115,201,.15);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+
+/* ==========================================
+   RANK GRID AND CARDS
+========================================== */
+
+.mca-rank-section .rank-holder-grid,
+.additional-rank-section .rank-holder-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 27px;
+    align-items: stretch;
+}
+
+.rank-card {
+    background: #fff;
+    border-radius: 17px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.3);
+    box-shadow: 0 12px 35px rgba(0,0,0,.2);
+    transition: box-shadow .4s ease,border-color .4s ease;
+}
+
+.rank-card.show:hover {
+    transform: translateY(-9px);
+    border-color: #e9b94e;
+    box-shadow: 0 20px 45px rgba(0,0,0,.3);
+}
+
+.rank-image {
+    position: relative;
+    height: 245px;
+    overflow: hidden;
+    background: #dce6f0;
+}
+
+.rank-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .8s ease;
+}
+
+.rank-card:hover .rank-image img {
+    transform: scale(1.09);
+}
+
+.rank-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,rgba(5,17,31,.65),transparent 65%);
+    pointer-events: none;
+}
+
+.rank-badge {
+    position: absolute;
+    z-index: 2;
+    top: 15px;
+    left: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.rank-badge.gold {
+    background: linear-gradient(135deg,#fff0b4,#e9b94e);
+    color: #795000;
+}
+
+.rank-badge.silver {
+    background: linear-gradient(135deg,#f5f7fa,#bfcbd8);
+    color: #40516a;
+}
+
+.rank-number {
+    position: absolute;
+    z-index: 2;
+    right: 17px;
+    bottom: 12px;
+    font-size: 46px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.rank-content {
+    padding: 23px;
+}
+
+.rank-position {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1.3px;
+}
+
+.gold-text {
+    color: #b27a13;
+}
+
+.silver-text {
+    color: #718096;
+}
+
+.rank-content h3 {
+    color: #102f50;
+    font-size: 21px;
+    margin: 10px 0 6px;
+}
+
+.rank-course {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.rank-divider {
+    width: 40px;
+    height: 3px;
+    border-radius: 20px;
+    background: #1673c9;
+    margin: 17px 0;
+}
+
+.rank-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.rank-stats > div {
+    padding: 14px 10px;
+    background: #f3f7fb;
+    border: 1px solid #e4edf6;
+    border-radius: 10px;
+    transition: .3s ease;
+}
+
+.rank-stats > div:hover {
+    background: #eaf3fc;
+    border-color: #1673c9;
+}
+
+.rank-stats span {
+    display: block;
+    color: #718096;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.rank-stats strong {
+    display: block;
+    color: #102f50;
+    font-size: 21px;
+}
+
+.rank-footer {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border-top: 1px solid #e8edf3;
+    padding-top: 17px;
+    margin-top: 18px;
+    color: #1673c9;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.rank-one .rank-footer {
+    color: #a77916;
+}
+
+
+/* ==========================================
+   SECTION 3: ADDITIONAL RANK HOLDERS
+========================================== */
+
+.additional-rank-section {
+    background: #10243b;
+    padding: 85px 6%;
+}
+
+.additional-rank-section .container {
+    max-width: 1100px;
+}
+
+.other-rank-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.other-rank-heading h3 {
+    color: #fff;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.other-rank-heading p {
+    color: #aebed1;
+    font-size: 13px;
+}
+
+.other-rank-divider {
+    width: 55px;
+    height: 3px;
+    margin: 17px auto;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#1673c9,#83bbff);
+}
+
+.rank-bottom-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 50px;
+    padding: 22px;
+    border: 1px solid rgba(245,199,94,.3);
+    background: rgba(245,199,94,.07);
+    border-radius: 12px;
+}
+
+.rank-bottom-message i {
+    color: #e9b94e;
+}
+
+.rank-bottom-message p {
+    color: #f5d98e;
+    font-size: 20px;
+    font-weight: 400;
+    text-align: center;
+}
+
+
+/* ==========================================
+   KEYFRAME ANIMATIONS
+========================================== */
+
+@keyframes medalFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes goldPulse {
+    0%,100% { transform: scale(1); opacity: .7; }
+    50% { transform: scale(1.06); opacity: 1; }
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media(max-width:1000px) {
+
+    .topper-card {
+        grid-template-columns: 1fr;
+    }
+
+    .topper-image-area {
+        min-height: 460px;
+    }
+
+    .mca-rank-section .rank-holder-grid,
+    .additional-rank-section .rank-holder-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media(max-width:600px) {
+
+    .mca-topper-section,
+    .mca-rank-section,
+    .additional-rank-section {
+        padding: 55px 5%;
+    }
+
+    .topper-heading h2 {
+        font-size: 30px;
+    }
+
+    .topper-image-area {
+        min-height: 390px;
+        padding: 25px;
+    }
+
+    .topper-image {
+        max-width: 260px;
+        height: 330px;
+    }
+
+    .gold-decoration {
+        width: 240px;
+        height: 240px;
+    }
+
+    .gold-medal-icon {
+        top: 35px;
+        right: 20px;
+        width: 55px;
+        height: 55px;
+        font-size: 22px;
+    }
+
+    .topper-content {
+        padding: 25px 20px;
+    }
+
+    .topper-name {
+        font-size: 28px;
+    }
+
+    .topper-stats {
+        gap: 7px;
+    }
+
+    .stat-box {
+        padding: 14px 5px;
+    }
+
+    .stat-box h4 {
+        font-size: 17px;
+    }
+
+    .stat-box span {
+        font-size: 8px;
+    }
+
+    .mca-rank-section .rank-holder-grid,
+    .additional-rank-section .rank-holder-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .rank-section-heading h2 {
+        font-size: 27px;
+    }
+
+    .other-rank-heading h3 {
+        font-size: 23px;
+    }
+
+    .rank-bottom-message {
+        padding: 17px 12px;
+        gap: 9px;
+    }
+
+    .rank-bottom-message p {
+        font-size: 13px;
+    }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .mca-topper-section .topper-heading,
+    .mca-topper-section .topper-card,
+    .mca-rank-section .rank-card,
+    .additional-rank-section .rank-card,
+    .additional-rank-section .other-rank-heading {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+
+
+/* =====================================
+   SECTION 2 - RANK HOLDERS FIX
+===================================== */
+
+#rank-holders {
+    display: block;
+    width: 100%;
+    position: relative;
+    clear: both;
+    overflow: hidden;
+}
+
+#rank-holders .container {
+    display: block;
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+#rank-holders .topper-heading {
+    display: block;
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+#rank-holders .topper-heading.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#rank-holders .rank-holder-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 27px;
+    width: 100%;
+}
+
+#rank-holders .rank-card {
+    display: block;
+    min-width: 0;
+    opacity: 0;
+    transform: translateY(35px);
+}
+
+#rank-holders .rank-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 1000px) {
+
+    #rank-holders .rank-holder-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    #rank-holders .rank-holder-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    #rank-holders .topper-heading,
+    #rank-holders .rank-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+}
+
+
+
+
+/* MCA Rank Holders - Text Color Theme */
+
+#rank-holders .topper-heading h2 span,
+#rank-holders .rank-position,
+#rank-holders .rank-footer,
+#rank-holders .topper-label i,
+#rank-holders .batch-label i {
+    color: #79c9ff;
+}
+
+#rank-holders .topper-heading h2 {
+    color: #ffffff;
+}
+
+#rank-holders .topper-heading p {
+    /* color: #79c9ff; */
+}
+
+#rank-holders .rank-content h3 {
+    color: #102f50;
+}
+
+#rank-holders .rank-divider {
+    background: #79c9ff;
+}
+
+#rank-holders .rank-stats strong {
+    color: #102f50;
+}
+
+#rank-holders .rank-footer {
+    color: #79c9ff;
+}
+
+#rank-holders .rank-stats > div:hover {
+    border-color: #79c9ff;
+}
+
+#rank-holders .rank-card.show:hover {
+    border-color: #79c9ff;
+}

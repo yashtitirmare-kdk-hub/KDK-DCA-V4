@@ -1,0 +1,1485 @@
+/* ==========================================================
+   KDK COLLEGE - PREMIUM MOTION SYSTEM & UI ENHANCEMENTS
+   - Navbar & Department Showcase 2-column dropdown
+   - Page load, hero, scroll, clip-path, word, and image reveals
+   - 3D card tilt, magnetic buttons, lightbox, footer stagger
+   - Performance-first (transform & opacity) + reduced-motion safe
+   ========================================================== */
+
+/* Smooth anchor offsets beneath fixed navbar */
+section[id],
+footer[id] {
+  scroll-margin-top: 90px;
+}
+
+/* ----------------------------------------------------------
+   1. PAGE LOAD & NAVBAR ENTRANCE
+   ---------------------------------------------------------- */
+@keyframes kdkNavSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar {
+  animation: kdkNavSlideDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.navbar .brand {
+  transition: transform 0.3s ease;
+}
+
+.navbar .brand:hover {
+  transform: translateY(-1px);
+}
+
+.navbar .brand-logo {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.navbar .brand:hover .brand-logo {
+  border-color: #ffffff;
+  box-shadow: 0 0 18px rgba(145, 197, 255, 0.35);
+  transform: scale(1.04);
+}
+
+/* ----------------------------------------------------------
+   2. NAVBAR & DEPARTMENT SHOWCASE DROPDOWN
+   ---------------------------------------------------------- */
+.nav-links a,
+.kdk-showcase-trigger {
+  position: relative;
+  white-space: nowrap;
+}
+
+.nav-links > a::after,
+.nav-dropdown > .dropdown-trigger::after,
+.kdk-showcase-trigger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #83bbff, #38bdf8);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-links > a:hover::after,
+.nav-dropdown:hover > .dropdown-trigger::after,
+.nav-dropdown:hover > .kdk-showcase-trigger::after,
+.nav-dropdown.is-open > .kdk-showcase-trigger::after,
+.kdk-showcase-trigger.has-active::after {
+  transform: scaleX(1);
+}
+
+.kdk-showcase-trigger {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: #d8e5f5;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.kdk-showcase-trigger:hover,
+.kdk-nav-showcase.is-open .kdk-showcase-trigger,
+.kdk-showcase-trigger.has-active {
+  color: #83bbff;
+}
+
+.kdk-showcase-trigger:focus-visible,
+.dropdown-menu a:focus-visible,
+.nav-links a:focus-visible,
+.nav-apply:focus-visible,
+.btn-primary:focus-visible,
+.btn-outline:focus-visible,
+.admission-pulse:focus-visible,
+.submit-button:focus-visible,
+.thankyou-cta:focus-visible,
+.kdk-ext-filter-btn:focus-visible,
+.kdk-ext-carousel-btn:focus-visible,
+.kdk-ext-carousel-thumb:focus-visible,
+.kdk-lightbox-close:focus-visible,
+.kdk-lightbox-nav:focus-visible {
+  outline: 2px solid #83bbff;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Hover bridge preventing cursor drop between trigger and menu */
+.dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 0;
+  right: 0;
+  height: 16px;
+}
+
+.dropdown-menu {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(23, 105, 194, 0.14);
+  box-shadow: 0 22px 54px rgba(10, 25, 48, 0.22), 0 4px 14px rgba(23, 105, 194, 0.08);
+  transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.26s ease;
+}
+
+/* Department Showcase 2-column floating dropdown */
+.kdk-showcase-menu {
+  min-width: 490px;
+  max-width: min(550px, calc(100vw - 32px));
+  left: 50%;
+  transform: translateX(-50%) translateY(12px) scale(0.98);
+  padding: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 10px;
+  max-height: min(74vh, 520px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.kdk-showcase-menu::-webkit-scrollbar {
+  width: 5px;
+}
+
+.kdk-showcase-menu::-webkit-scrollbar-thumb {
+  background: rgba(23, 105, 194, 0.24);
+  border-radius: 6px;
+}
+
+.kdk-showcase-menu a {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px !important;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: normal;
+  color: #102541 !important;
+  transition: background 0.22s ease, color 0.22s ease, padding-left 0.22s ease !important;
+}
+
+.kdk-showcase-menu a::after {
+  content: "→";
+  font-size: 11px;
+  opacity: 0;
+  transform: translateX(-6px);
+  color: #1769c2;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.kdk-showcase-menu a:hover,
+.kdk-showcase-menu a.is-active {
+  background: #edf5ff;
+  color: #1769c2 !important;
+  padding-left: 18px !important;
+  font-weight: 600;
+}
+
+.kdk-showcase-menu a:hover::after,
+.kdk-showcase-menu a.is-active::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (min-width: 701px) {
+  /* Right-align trailing dropdown (Gallery) so it never clips viewport edge */
+  .nav-links > .nav-dropdown:last-of-type .dropdown-menu {
+    left: auto;
+    right: 0;
+  }
+
+  .kdk-nav-showcase:hover .kdk-showcase-menu,
+  .kdk-nav-showcase:focus-within .kdk-showcase-menu,
+  .kdk-nav-showcase.is-open .kdk-showcase-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+
+  .kdk-nav-showcase:hover .dropdown-arrow,
+  .kdk-nav-showcase:focus-within .dropdown-arrow,
+  .kdk-nav-showcase.is-open .dropdown-arrow {
+    transform: rotate(225deg);
+    margin-top: 5px;
+  }
+}
+
+@media (max-width: 1120px) and (min-width: 701px) {
+  .navbar {
+    padding: 0 3.5%;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-links a,
+  .kdk-showcase-trigger {
+    font-size: 16px;
+  }
+
+  .nav-apply {
+    padding: 10px 15px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 900px) and (min-width: 701px) {
+  .navbar {
+    padding: 0 2.5%;
+  }
+
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-logo span {
+    font-size: 14px;
+  }
+
+  .brand-text strong {
+    font-size: 12px;
+  }
+
+  .brand-text small {
+    display: none;
+  }
+
+  .nav-links {
+    gap: 9px;
+  }
+
+  .nav-links a,
+  .kdk-showcase-trigger {
+    font-size: 10.5px;
+    gap: 6px;
+  }
+
+  .nav-apply {
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 700px) {
+  .nav-links > a::after,
+  .nav-dropdown > .dropdown-trigger::after,
+  .kdk-showcase-trigger::after {
+    display: none;
+  }
+
+  .kdk-showcase-trigger {
+    justify-content: space-between;
+    width: 100%;
+    padding: 4px 0;
+  }
+
+  .kdk-nav-showcase.is-open .dropdown-arrow {
+    transform: rotate(225deg);
+    margin-top: 5px;
+  }
+
+  .kdk-showcase-menu {
+    position: static;
+    width: 100%;
+    min-width: auto;
+    max-width: 100%;
+    max-height: 46vh;
+    margin: 8px 0 12px;
+    padding: 6px;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    transform: none;
+    background: #1c3452;
+    border-color: rgba(131, 187, 255, 0.2);
+    box-shadow: none;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .kdk-showcase-menu::before {
+    display: none;
+  }
+
+  .kdk-showcase-menu.show {
+    display: grid;
+  }
+
+  .kdk-showcase-menu a {
+    color: #d6e6fa !important;
+    padding: 10px 14px !important;
+  }
+
+  .kdk-showcase-menu a::after {
+    color: #83bbff;
+  }
+
+  .kdk-showcase-menu a:hover,
+  .kdk-showcase-menu a.is-active {
+    color: #ffffff !important;
+    background: #294b72;
+    padding-left: 18px !important;
+  }
+}
+
+/* ----------------------------------------------------------
+   3. HERO, WORD REVEAL & AMBIENT DEPTH
+   ---------------------------------------------------------- */
+.hero h1 span {
+  background: linear-gradient(120deg, #83bbff, #bae6fd, #65aaff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: kdkGradientShimmer 6s ease infinite alternate;
+  /* font-family: Georgia, "Times New Roman", serif; */
+}
+
+@keyframes kdkGradientShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes kdkHeroBottomReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-bottom span {
+  animation: kdkHeroBottomReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-bottom span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.hero-bottom span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Ambient gradient orbs on dark sections */
+.kdk-ext-surface-navy::before,
+.kdk-ext-surface-dark::before {
+  content: "";
+  position: absolute;
+  top: -130px;
+  right: -120px;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(38, 119, 212, 0.17), transparent 70%);
+  pointer-events: none;
+  animation: kdkOrbFloat 11s ease-in-out infinite alternate;
+}
+
+.kdk-ext-surface-navy::after,
+.kdk-ext-surface-dark::after {
+  content: "";
+  position: absolute;
+  bottom: -140px;
+  left: -120px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(131, 187, 255, 0.1), transparent 70%);
+  pointer-events: none;
+  animation: kdkOrbFloat 14s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes kdkOrbFloat {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-26px, 20px, 0) scale(1.07);
+  }
+}
+
+/* Subtle campus image motion */
+.campus-image {
+  transition: transform 1.2s ease;
+}
+
+.campus:hover .campus-image {
+  transform: scale(1.03);
+}
+
+/* ----------------------------------------------------------
+   4. VARIED SCROLL REVEAL MOTION SYSTEM
+   ---------------------------------------------------------- */
+.kdk-anim-ready [data-kdk-reveal] {
+  opacity: 0;
+  will-change: opacity, transform, clip-path;
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--kdk-delay, 0ms);
+}
+
+.kdk-anim-ready [data-kdk-reveal="fade-up"] {
+  transform: translate3d(0, 28px, 0);
+}
+
+.kdk-anim-ready [data-kdk-reveal="fade-down"] {
+  transform: translate3d(0, -24px, 0);
+}
+
+.kdk-anim-ready [data-kdk-reveal="fade-left"] {
+  transform: translate3d(-32px, 0, 0);
+}
+
+.kdk-anim-ready [data-kdk-reveal="fade-right"] {
+  transform: translate3d(32px, 0, 0);
+}
+
+.kdk-anim-ready [data-kdk-reveal="scale-in"] {
+  transform: scale(0.92);
+}
+
+.kdk-anim-ready [data-kdk-reveal="clip-up"] {
+  clip-path: inset(16% 0 0 0 round 10px);
+  transform: translate3d(0, 18px, 0);
+}
+
+.kdk-anim-ready [data-kdk-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0 round 10px);
+}
+
+/* Word-by-word heading reveal */
+.kdk-word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.kdk-word-inner {
+  display: inline-block;
+  transform: translateY(105%);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+  transition-delay: var(--kdk-word-delay, 0ms);
+}
+
+.is-revealed .kdk-word-inner,
+.kdk-words-revealed .kdk-word-inner {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Animated heading underline divider */
+.kdk-ext-header::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 18px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #1769c2, #65aaff);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.kdk-ext-header-center::after {
+  margin-left: auto;
+  margin-right: auto;
+  transform-origin: center;
+}
+
+.kdk-ext-header.is-revealed::after,
+.kdk-ext-header:not([data-kdk-reveal])::after {
+  transform: scaleX(1);
+}
+
+.kdk-ext-surface-navy .kdk-ext-header::after,
+.kdk-ext-surface-dark .kdk-ext-header::after {
+  background: linear-gradient(90deg, #83bbff, #ffdf76);
+}
+
+/* ----------------------------------------------------------
+   5. CARDS, BUTTONS, 3D TILT & INTERACTIVE MICRO-EFFECTS
+   ---------------------------------------------------------- */
+.stat-card,
+.recruiter,
+.video-card,
+.kdk-faq-item,
+.kdk-ext-stat-box,
+.kdk-ext-process-card,
+.kdk-ext-adm-contact-card {
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.34s ease,
+              border-color 0.34s ease,
+              background-color 0.34s ease;
+}
+
+.stat-card:hover,
+.kdk-ext-stat-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(23, 105, 194, 0.14);
+}
+
+.recruiter:hover {
+  transform: translateY(-4px);
+  border-color: #91c5ff;
+  background: #edf5ff;
+  color: #1769c2;
+  box-shadow: 0 10px 24px rgba(23, 105, 194, 0.1);
+}
+
+.video-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32);
+}
+
+.kdk-ext-reason-card:hover .kdk-ext-reason-icon {
+  transform: scale(1.1) rotate(-4deg);
+  background: #1769c2;
+  color: #ffffff;
+  border-color: #1769c2;
+}
+
+.kdk-ext-reason-icon,
+.kdk-ext-highlight-icon,
+.kdk-ext-adm-icon {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.32s ease, color 0.32s ease;
+}
+
+.kdk-ext-highlight-card:hover .kdk-ext-highlight-icon,
+.kdk-ext-adm-card:hover .kdk-ext-adm-icon {
+  transform: scale(1.08);
+}
+
+/* 3D tilt-enabled cards */
+.kdk-tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+/* Magnetic / animated buttons & arrows */
+.btn-primary,
+.btn-outline,
+.nav-apply,
+.submit-button,
+.thankyou-cta,
+.kdk-faq-bottom > a,
+.kdk-ext-filter-btn {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.28s ease,
+              color 0.28s ease,
+              box-shadow 0.28s ease,
+              border-color 0.28s ease;
+}
+
+.btn-primary:active,
+.btn-outline:active,
+.nav-apply:active,
+.submit-button:active,
+.thankyou-cta:active,
+.kdk-faq-bottom > a:active,
+.kdk-ext-filter-btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(23, 105, 194, 0.28);
+}
+
+.thankyou-cta span {
+  display: inline-block;
+  transition: transform 0.28s ease;
+}
+
+.thankyou-cta:hover span {
+  transform: translate(3px, -3px);
+}
+
+.text-link,
+.course-info a,
+.kdk-faq-answer a,
+.kdk-ext-jump-link,
+.kdk-ext-paper-link {
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.text-link:hover,
+.course-info a:hover {
+  transform: translateX(4px);
+}
+
+/* Clean visual separator before FAQ */
+.kdk-faq-section {
+  border-top: 1px solid #e2ebf5;
+}
+
+/* ----------------------------------------------------------
+   6. GALLERY CLICK-TO-ZOOM LIGHTBOX MODAL
+   ---------------------------------------------------------- */
+.gallery-item {
+  cursor: zoom-in;
+}
+
+.kdk-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(9, 23, 42, 0.92);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.kdk-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.kdk-lightbox-dialog {
+  position: relative;
+  max-width: 960px;
+  width: 100%;
+  transform: scale(0.94);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kdk-lightbox.is-open .kdk-lightbox-dialog {
+  transform: scale(1);
+}
+
+.kdk-lightbox-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #101d33;
+  border: 1px solid rgba(131, 187, 255, 0.25);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+}
+
+.kdk-lightbox-frame img {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  background: #09172a;
+}
+
+.kdk-lightbox-caption {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.kdk-lightbox-caption span {
+  font-size: 12px;
+  color: #83bbff;
+}
+
+.kdk-lightbox-close,
+.kdk-lightbox-nav {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(16, 29, 51, 0.85);
+  color: #ffffff;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.kdk-lightbox-close:hover,
+.kdk-lightbox-nav:hover {
+  background: #1769c2;
+  transform: scale(1.06);
+}
+
+.kdk-lightbox-close {
+  top: -16px;
+  right: -12px;
+}
+
+.kdk-lightbox-prev {
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.kdk-lightbox-next {
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ----------------------------------------------------------
+   7. FOOTER ENTRANCE & POLISH
+   ---------------------------------------------------------- */
+.footer {
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #2677d4, #83bbff, #2677d4, transparent);
+}
+
+/* ----------------------------------------------------------
+   8. MOBILE OPTIMIZATION & REDUCED MOTION
+   ---------------------------------------------------------- */
+@media (max-width: 700px) {
+  .kdk-ext-surface-navy::before,
+  .kdk-ext-surface-dark::before,
+  .kdk-ext-surface-navy::after,
+  .kdk-ext-surface-dark::after {
+    animation: none;
+    opacity: 0.6;
+  }
+
+  .kdk-lightbox-close {
+    top: 10px;
+    right: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .hero h1 span,
+  .hero-bottom span,
+  .kdk-ext-surface-navy::before,
+  .kdk-ext-surface-dark::before,
+  .kdk-ext-surface-navy::after,
+  .kdk-ext-surface-dark::after {
+    animation: none !important;
+  }
+
+  .kdk-anim-ready [data-kdk-reveal],
+  .kdk-word-inner,
+  .kdk-ext-header::after {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .dropdown-menu,
+  .stat-card,
+  .recruiter,
+  .video-card,
+  .btn-primary,
+  .btn-outline,
+  .submit-button,
+  .kdk-lightbox,
+  .kdk-lightbox-dialog {
+    transition: none !important;
+  }
+}
+
+
+
+/* Course tiles homepage */
+
+/* ==========================================
+   MODERN COURSE TILES
+   KDK COLLEGE OF ENGINEERING
+========================================== */
+
+.hero__course-list {
+  --tile-blue: #071a32;
+  --tile-blue-light: #102c4d;
+  --tile-gold: #dfbd75;
+  --tile-gold-light: #f3dfad;
+  --tile-white: #f5f7fb;
+  --tile-muted: #9cacc0;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+
+  width: 100%;
+  max-width: 760px;
+
+  margin: 32px 0;
+}
+
+
+/* ==========================================
+   TILE BASE
+========================================== */
+
+.course-tile {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* font-family: 'Playfair Display', serif; */
+
+  min-width: 0;
+/* //   min-height: 190px; */
+
+  padding: 18px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(223, 189, 117, 0.42);
+  border-radius: 18px;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(67, 126, 180, 0.18),
+      transparent 48%
+    ),
+    linear-gradient(
+      145deg,
+      #102c4d 0%,
+      #071a32 55%,
+      #041225 100%
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 12px 35px rgba(0, 0, 0, 0.18);
+
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+
+/* Subtle decorative glow */
+
+.course-tile::before {
+  content: "";
+
+  position: absolute;
+  z-index: -1;
+
+  width: 180px;
+  height: 180px;
+
+  top: -100px;
+  right: -80px;
+
+  border-radius: 50%;
+
+  background: rgba(105, 226, 237, 0.12);
+  filter: blur(45px);
+
+  opacity: 0.7;
+
+  transition:
+    transform 0.5s ease,
+    opacity 0.5s ease;
+}
+
+
+/* Soft inner border */
+
+.course-tile::after {
+  content: "";
+
+  position: absolute;
+  inset: 6px;
+
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  border-radius: 12px;
+
+  pointer-events: none;
+}
+
+
+/* ==========================================
+   TOP METADATA
+========================================== */
+
+.course-tile__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  position: relative;
+  z-index: 1;
+}
+
+.course-tile__number {
+  color: var(--tile-gold);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 1.5px;
+}
+
+.course-tile__tag {
+  padding: 5px 7px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  color: var(--tile-muted);
+
+  font-size: 8px;
+  font-weight: 700;
+
+  letter-spacing: 0.7px;
+}
+
+
+/* ==========================================
+   COURSE TITLE
+========================================== */
+
+.course-tile__main {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 7px;
+
+  margin: 18px 0;
+}
+
+.course-tile__code {
+  color: var(--tile-white);
+
+  font-family:
+    "Inter",
+    "Segoe UI",
+    sans-serif;
+
+  font-size: clamp(38px, 4.2vw, 58px);
+  font-weight: 800;
+
+  line-height: 0.95;
+  letter-spacing: -3px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #dce8f5 100%
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.course-tile__name {
+  max-width: 210px;
+
+  color: #c3d0df;
+
+  /* font-size: 11px;
+  font-weight: 500; */
+
+  line-height: 1.6;
+  letter-spacing: 0.1px;
+}
+
+
+/* ==========================================
+   BOTTOM LABEL
+========================================== */
+
+.course-tile__bottom {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding-top: 12px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+
+  color: #8093aa;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+
+/* Small accent marker */
+
+.course-tile__bottom::before {
+  content: "";
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: var(--tile-gold);
+
+  box-shadow:
+    0 0 8px rgba(223, 189, 117, 0.45);
+}
+
+
+/* ==========================================
+   HOVER INTERACTION
+========================================== */
+
+.course-tile:hover {
+  transform: translateY(-7px);
+
+  border-color: rgba(243, 223, 173, 0.85);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 45px rgba(0, 0, 0, 0.28),
+    0 0 25px rgba(105, 226, 237, 0.055);
+}
+
+.course-tile:hover::before {
+  transform: scale(1.4);
+
+  opacity: 1;
+}
+
+
+/* ==========================================
+   BBA PROPOSED COURSE
+========================================== */
+
+.course-tile--proposed {
+/* //   margin-top: 14px;
+
+//   padding-top: 28px; */
+
+  
+  border-color: rgba(243, 223, 173, 0.7);
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(223, 189, 117, 0.13),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      #102c4d 0%,
+      #071a32 55%,
+      #041225 100%
+    );
+}
+
+
+/* Gold ribbon */
+
+.course-tile__ribbon {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+
+  z-index: 4;
+
+  transform: translateX(-50%);
+
+  width: max-content;
+  max-width: 90%;
+
+  padding: 7px 16px 9px;
+
+  border-radius: 0 0 8px 8px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f3dfad 0%,
+      #d9b15d 50%,
+      #f0d58f 100%
+    );
+
+  color: #142b46;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 12px;
+  /* font-weight: 800; */
+
+  letter-spacing: 0.4px;
+  text-align: center;
+
+  box-shadow:
+    0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Ribbon folds */
+
+.course-tile__ribbon::before,
+.course-tile__ribbon::after {
+  content: "";
+
+  position: absolute;
+  top: 0;
+
+  width: 0;
+  height: 0;
+
+  border-top: 8px solid #b88a3e;
+}
+
+.course-tile__ribbon::before {
+  left: -8px;
+
+  border-left: 8px solid transparent;
+}
+
+.course-tile__ribbon::after {
+  right: -8px;
+
+  border-right: 8px solid transparent;
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+  .hero__course-list {
+    gap: 10px;
+  }
+
+  .course-tile {
+    min-height: 175px;
+    padding: 15px;
+  }
+
+  .course-tile__code {
+    font-size: clamp(34px, 5vw, 48px);
+  }
+
+  .course-tile__name {
+    font-size: 10px;
+  }
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+  .hero__course-list {
+    grid-template-columns: 1fr;
+
+    max-width: 360px;
+
+    gap: 18px;
+    margin: 30px auto;
+  }
+
+  .course-tile {
+    min-height: 155px;
+
+    padding: 18px 20px;
+
+    border-radius: 16px;
+  }
+
+  .course-tile__main {
+    margin: 14px 0;
+  }
+
+  .course-tile__code {
+    font-size: 46px;
+  }
+
+  .course-tile__name {
+    max-width: 260px;
+    font-size: 12px;
+  }
+
+  .course-tile--proposed {
+    margin-top: 14px;
+    padding-top: 30px;
+  }
+
+  .course-tile__ribbon {
+    font-size: 11px;
+  }
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .course-tile,
+  .course-tile::before {
+    transition: none;
+  }
+
+  .course-tile:hover {
+    transform: none;
+  }
+}
+
+
+/* HERO ACCERLATE */
+/* .hero__accreditations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.hero__accreditations span {
+  padding: 7px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  color: #718097; 
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.hero__scroll {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #748197;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+}
+
+.scroll-line {
+  width: 36px;
+  height: 1px;
+  background: var(--cyan);
+  animation: scrollLine 2s ease-in-out infinite;
+} */
+
+
+/* ===== HERO ACCREDITATIONS ===== */
+
+.hero__accreditations {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* Individual badges */
+.hero__accreditations .accreditation-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 14px;
+  border-radius: 7px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.045)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.20);
+
+  color: rgba(235, 243, 255, 0.88);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  line-height: 1.4;
+
+  white-space: nowrap;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 4px 14px rgba(0, 0, 0, 0.08);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Star icon */
+.hero__accreditations .accreditation-badge i {
+  color: #F5DFA5;
+  font-size: 12px;
+  font-style: normal;
+
+  text-shadow:
+    0 0 6px rgba(245, 223, 165, 0.7),
+    0 0 12px rgba(212, 175, 101, 0.4);
+}
+
+/* Premium hover */
+.hero__accreditations .accreditation-badge:hover {
+  transform: translateY(-3px);
+
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(245, 223, 165, 0.55);
+
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.12),
+    0 0 14px rgba(245, 223, 165, 0.12);
+}
+
+/* Gold highlighted badge */
+.hero__accreditations .accreditation-badge--gold {
+  color: #FFE7AC;
+
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 101, 0.20),
+    rgba(184, 134, 59, 0.08)
+  );
+
+  border-color: rgba(245, 223, 165, 0.42);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 189, 0.14),
+    0 0 14px rgba(212, 175, 101, 0.10);
+}
+
+.hero__accreditations .accreditation-badge--gold i {
+  color: #FFF0BD;
+}
+
+/* ===== HERO SCROLL INDICATOR ===== */
+
+.hero__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  color: rgba(225, 235, 250, 0.62);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.hero__scroll:hover {
+  color: #F5DFA5;
+}
+
+.scroll-line {
+  width: 36px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    #D4AF65,
+    #FFF0BD
+  );
+
+  box-shadow: 0 0 8px rgba(245, 223, 165, 0.45);
+
+  transform-origin: left;
+  animation: scrollLine 2s ease-in-out infinite;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 600px) {
+  .hero__accreditations {
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .hero__accreditations .accreditation-badge {
+    padding: 8px 10px;
+    font-size: 9px;
+    letter-spacing: 0.7px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .hero__accreditations *,
+  .hero__scroll,
+  .scroll-line {
+    animation: none !important;
+    transition: none !important;
+  }
+}

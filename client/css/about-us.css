@@ -1,0 +1,831 @@
+
+/* =========================================
+   ABOUT SECTION - PROFESSIONAL DESIGN
+========================================= */
+
+.about-section {
+
+    width: 100%;
+    padding: 100px 6%;
+
+    background: #f5f7fb;
+
+    overflow: hidden;
+
+    position: relative;
+
+}
+
+
+/* Main Container */
+
+.about-container {
+
+    max-width: 1350px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 0.95fr 1.05fr;
+
+    align-items: center;
+
+    gap: 85px;
+
+}
+
+
+/* =========================================
+   LEFT IMAGE AREA
+========================================= */
+
+.about-visual {
+
+    position: relative;
+
+    padding: 0 20px 35px 0;
+
+}
+
+
+.about-image {
+
+    width: 100%;
+
+    height: 550px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    box-shadow: 0 15px 40px rgba(15, 35, 65, 0.13);
+
+}
+
+
+.about-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover !important;
+
+    object-position: center;
+
+    display: block;
+
+    transition: transform 0.8s ease;
+
+}
+
+
+.about-image:hover img {
+
+    transform: scale(1.05);
+
+}
+
+
+/* Image Overlay */
+
+.image-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        rgba(12, 31, 58, 0.02) 40%,
+        rgba(12, 31, 58, 0.25) 100%
+    );
+
+    pointer-events: none;
+
+}
+
+
+/* Decorative Border */
+
+.about-decoration {
+
+    position: absolute;
+
+    width: 180px;
+
+    height: 180px;
+
+    border: 7px solid #1769c2;
+
+    border-radius: 12px;
+
+    top: -20px;
+
+    left: -20px;
+
+    z-index: -1;
+
+    opacity: 0.35;
+
+}
+
+
+/* =========================================
+   EXPERIENCE BADGE
+========================================= */
+
+.experience-box {
+
+    position: absolute;
+
+    bottom: 0;
+
+    right: 0;
+
+    background: #1769c2;
+
+    color: white;
+
+    padding: 22px 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    border-radius: 8px;
+
+    box-shadow: 0 12px 30px rgba(23, 105, 194, 0.3);
+
+    min-width: 280px;
+
+    z-index: 2;
+
+}
+
+
+.experience-number {
+
+    display: flex;
+
+    flex-direction: column;
+
+    border-right: 1px solid rgba(255,255,255,0.35);
+
+    padding-right: 18px;
+
+}
+
+
+.experience-number strong {
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 46px;
+
+    line-height: 1;
+
+    font-weight: 700;
+
+}
+
+
+.experience-number span {
+
+    font-size: 12px;
+
+    margin-top: 5px;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+}
+
+
+.experience-text h3 {
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    margin-bottom: 5px;
+
+}
+
+
+.experience-text p {
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    color: rgba(255,255,255,0.85);
+
+}
+
+
+/* =========================================
+   RIGHT CONTENT AREA
+========================================= */
+
+.about-content {
+
+    width: 100%;
+
+}
+
+
+/* Section Label */
+
+.about-label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: #1769c2;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.about-label span {
+
+    width: 38px;
+
+    height: 3px;
+
+    background: #1769c2;
+
+    display: inline-block;
+
+}
+
+
+/* Main Heading */
+
+.about-content h2 {
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(36px, 4vw, 53px);
+
+    font-weight: 600;
+
+    line-height: 1.18;
+
+    color: #142b4a;
+
+    margin-bottom: 25px;
+
+}
+
+
+.about-content h2 span {
+
+    display: block;
+
+    color: #1769c2;
+
+}
+
+
+/* Description */
+
+.about-description {
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+    color: #5b6574;
+
+    margin-bottom: 15px;
+
+    text-align: justify;
+
+}
+
+
+/* =========================================
+   INSTITUTIONAL HIGHLIGHTS
+========================================= */
+
+.institution-highlights {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px 25px;
+
+    margin-top: 30px;
+
+}
+
+
+.highlight-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 13px 10px;
+
+    background: #ffffff;
+
+    border: 1px solid #e6ebf3;
+
+    border-radius: 7px;
+
+    transition: all 0.35s ease;
+
+    cursor: default;
+
+}
+
+
+.highlight-item:hover {
+
+    transform: translateY(-5px);
+
+    border-color: #1769c2;
+
+    box-shadow: 0 8px 22px rgba(23, 105, 194, 0.10);
+
+}
+
+
+/* Highlight Icon */
+
+.highlight-icon {
+
+    width: 43px;
+
+    height: 43px;
+
+    min-width: 43px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #eaf2fc;
+
+    color: #1769c2;
+
+    border-radius: 7px;
+
+    font-size: 17px;
+
+    transition: all 0.3s ease;
+
+}
+
+
+.highlight-item:hover .highlight-icon {
+
+    background: #1769c2;
+
+    color: #ffffff;
+
+}
+
+
+/* Highlight Text */
+
+.highlight-content h3 {
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    color: #172d4b;
+
+    line-height: 1.4;
+
+    margin-bottom: 3px;
+
+}
+
+
+.highlight-content p {
+
+    font-size: 11px;
+
+    line-height: 1.4;
+
+    color: #8490a0;
+
+}
+
+
+/* =========================================
+   CTA BUTTON
+========================================= */
+
+.about-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 22px;
+
+    margin-top: 35px;
+
+}
+
+
+.about-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    background: #1769c2;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    padding: 15px 25px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    border-radius: 5px;
+
+    transition: all 0.35s ease;
+
+    box-shadow: 0 6px 18px rgba(23, 105, 194, 0.18);
+
+}
+
+
+.about-btn i {
+
+    font-size: 13px;
+
+    transition: transform 0.3s ease;
+
+}
+
+
+.about-btn:hover {
+
+    background: #102b50;
+
+    color: #ffffff;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 22px rgba(16, 43, 80, 0.2);
+
+}
+
+
+.about-btn:hover i {
+
+    transform: translateX(5px);
+
+}
+
+
+.about-tagline {
+
+    font-size: 12px;
+
+    color: #8290a2;
+
+    font-style: italic;
+
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .about-section {
+
+        padding: 75px 4%;
+
+    }
+
+    .about-container {
+
+        gap: 45px;
+
+    }
+
+    .about-image {
+
+        height: 480px;
+
+    }
+
+    .about-content h2 {
+
+        font-size: 40px;
+
+    }
+
+    .institution-highlights {
+
+        gap: 12px;
+
+    }
+
+    .highlight-item {
+
+        padding: 10px 8px;
+
+    }
+
+    .highlight-content h3 {
+
+        font-size: 12px;
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .about-section {
+
+        padding: 60px 20px;
+
+    }
+
+    .about-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 55px;
+
+    }
+
+    .about-visual {
+
+        width: 100%;
+
+        max-width: 550px;
+
+        margin: auto;
+
+        padding: 15px 15px 35px 0;
+
+    }
+
+    .about-image {
+
+        height: 380px;
+
+    }
+
+    .about-decoration {
+
+        width: 120px;
+
+        height: 120px;
+
+        top: 0;
+
+        left: 0;
+
+    }
+
+    .experience-box {
+
+        min-width: 245px;
+
+        padding: 17px 20px;
+
+    }
+
+    .experience-number strong {
+
+        font-size: 38px;
+
+    }
+
+    .about-content h2 {
+
+        font-size: 36px;
+
+    }
+
+    .about-description {
+
+        font-size: 14px;
+
+        line-height: 1.8;
+
+        text-align: left;
+
+    }
+
+    .institution-highlights {
+
+        gap: 12px;
+
+        margin-top: 25px;
+
+    }
+
+    .highlight-item {
+
+        gap: 9px;
+
+        padding: 12px 8px;
+
+    }
+
+    .highlight-icon {
+
+        width: 36px;
+
+        height: 36px;
+
+        min-width: 36px;
+
+        font-size: 14px;
+
+    }
+
+    .highlight-content h3 {
+
+        font-size: 12px;
+
+    }
+
+    .highlight-content p {
+
+        font-size: 10px;
+
+    }
+
+    .about-actions {
+
+        gap: 15px;
+
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .about-section {
+
+        padding: 45px 18px;
+
+    }
+
+    .about-image {
+
+        height: 300px;
+
+    }
+
+    .about-container {
+
+        gap: 45px;
+
+    }
+
+    .experience-box {
+
+        min-width: 225px;
+
+        padding: 14px 16px;
+
+    }
+
+    .experience-number strong {
+
+        font-size: 34px;
+
+    }
+
+    .experience-text h3 {
+
+        font-size: 14px;
+
+    }
+
+    .experience-text p {
+
+        font-size: 10px;
+
+    }
+
+    .about-content h2 {
+
+        font-size: 31px;
+
+    }
+
+    .about-label {
+
+        font-size: 12px;
+
+        letter-spacing: 1.5px;
+
+    }
+
+    .institution-highlights {
+
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+    }
+
+    .highlight-item {
+
+        padding: 13px;
+
+    }
+
+    .highlight-content h3 {
+
+        font-size: 14px;
+
+    }
+
+    .highlight-content p {
+
+        font-size: 11px;
+
+    }
+
+    .about-btn {
+
+        padding: 13px 19px;
+
+        font-size: 13px;
+
+    }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .about-image img,
+    .highlight-item,
+    .highlight-icon,
+    .about-btn,
+    .about-btn i {
+
+        transition: none !important;
+
+    }
+
+}
+
+

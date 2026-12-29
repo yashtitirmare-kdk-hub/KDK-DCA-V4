@@ -1,0 +1,298 @@
+/* ==========================================================================
+   KDK COLLEGE — REUSABLE LIQUID GLOW BUTTON SYSTEM
+   Unified classes:
+     .btn-liquid            (base liquid-glass reflection, radial aura & motion)
+     .btn-liquid-primary    (blue gradient shift + soft blue outer glow)
+     .btn-liquid-secondary  (light frosted surface + royal blue glow)
+     .btn-liquid-outline    (translucent outline + sky blue glow)
+     .btn-liquid-dark       (navy glass + cyan/blue highlights)
+     .btn-liquid-danger     (warm rose/amber warning glow for close/destructive actions)
+     .btn-liquid-abs        (marker for already position:absolute overlay controls)
+   ========================================================================== */
+
+.btn-liquid {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --lq-glow: rgba(38, 119, 212, 0.34);
+  --lq-border: rgba(131, 187, 255, 0.32);
+  --lq-border-hover: rgba(147, 197, 253, 0.85);
+  --lq-radial: rgba(147, 197, 253, 0.3);
+  --lq-sheen: rgba(255, 255, 255, 0.26);
+
+  overflow: hidden;
+  isolation: isolate;
+  box-sizing: border-box;
+  transition:
+    translate 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background-position 0.55s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.35s ease,
+    color 0.25s ease;
+}
+
+.btn-liquid:not(.btn-liquid-abs) {
+  position: relative;
+}
+
+.btn-liquid > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Pointer-following radial liquid aura */
+.btn-liquid::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle 120px at var(--mouse-x) var(--mouse-y),
+    var(--lq-radial),
+    rgba(255, 255, 255, 0) 68%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Moving diagonal glass reflection sweep */
+.btn-liquid::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -65%;
+  width: 50%;
+  height: 160%;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.08) 38%,
+    var(--lq-sheen) 50%,
+    rgba(255, 255, 255, 0.08) 62%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(0) skewX(-20deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-liquid:hover::before,
+.btn-liquid:focus-visible::before {
+  opacity: 1;
+}
+
+.btn-liquid:hover::after {
+  opacity: 1;
+  animation: kdkLiquidSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes kdkLiquidSweep {
+  0% {
+    transform: translateX(0) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(460%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+/* Interactive Elevation, Gentle Scale & Click Press */
+.btn-liquid:not(.btn-liquid-abs):hover {
+  translate: 0 -2px;
+  scale: 1.022;
+}
+
+.btn-liquid.btn-liquid-abs:hover {
+  scale: 1.06;
+}
+
+.btn-liquid:not(.btn-liquid-abs):active {
+  translate: 0 0;
+  scale: 0.985;
+}
+
+.btn-liquid.btn-liquid-abs:active {
+  scale: 0.95;
+}
+
+/* Accessible Focus Ring */
+.btn-liquid:focus-visible {
+  outline: 2px solid #93c5fd !important;
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   VARIANT 1: PRIMARY (KDK Royal Blue Liquid Gradient + Blue Outer Glow)
+   -------------------------------------------------------------------------- */
+.btn-liquid-primary {
+  --lq-glow: rgba(38, 119, 212, 0.44);
+  --lq-border: rgba(147, 197, 253, 0.38);
+  --lq-border-hover: rgba(191, 219, 254, 0.9);
+  --lq-radial: rgba(191, 219, 254, 0.32);
+  --lq-sheen: rgba(255, 255, 255, 0.3);
+
+  background: linear-gradient(125deg, #1769c2 0%, #2677d4 48%, #3892f3 100%) !important;
+  background-size: 200% 200% !important;
+  background-position: 0% 50%;
+  color: #ffffff !important;
+  border: 1px solid var(--lq-border) !important;
+  box-shadow:
+    0 8px 22px rgba(23, 105, 194, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28);
+}
+
+.btn-liquid-primary:hover {
+  background-position: 100% 50%;
+  border-color: var(--lq-border-hover) !important;
+  color: #ffffff !important;
+  box-shadow:
+    0 14px 32px rgba(23, 105, 194, 0.46),
+    0 0 22px rgba(56, 189, 248, 0.26),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.btn-liquid-primary:active {
+  box-shadow:
+    0 6px 16px rgba(23, 105, 194, 0.34),
+    0 0 12px rgba(56, 189, 248, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   VARIANT 2: SECONDARY (Light / White Surface + Soft Blue Hover Glow)
+   -------------------------------------------------------------------------- */
+.btn-liquid-secondary {
+  --lq-glow: rgba(23, 105, 194, 0.22);
+  --lq-border: rgba(23, 105, 194, 0.24);
+  --lq-border-hover: rgba(23, 105, 194, 0.68);
+  --lq-radial: rgba(56, 146, 243, 0.16);
+  --lq-sheen: rgba(56, 146, 243, 0.22);
+
+  background: linear-gradient(135deg, #ffffff 0%, #eef5ff 100%);
+  background-size: 200% 200%;
+  border: 1px solid var(--lq-border);
+  box-shadow:
+    0 6px 16px rgba(16, 29, 51, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.btn-liquid-secondary:hover {
+  background-position: 100% 50%;
+  border-color: var(--lq-border-hover);
+  box-shadow:
+    0 12px 28px rgba(23, 105, 194, 0.22),
+    0 0 16px rgba(96, 165, 250, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.btn-liquid-secondary.is-active {
+  --lq-radial: rgba(191, 219, 254, 0.4);
+  --lq-sheen: rgba(255, 255, 255, 0.38);
+  background: linear-gradient(125deg, #1769c2 0%, #2677d4 50%, #3892f3 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(147, 197, 253, 0.85) !important;
+  box-shadow: 0 10px 26px rgba(23, 105, 194, 0.38);
+}
+
+/* --------------------------------------------------------------------------
+   VARIANT 3: OUTLINE / GHOST (Translucent Frost + Illuminated Border)
+   -------------------------------------------------------------------------- */
+.btn-liquid-outline {
+  --lq-glow: rgba(131, 187, 255, 0.36);
+  --lq-border: rgba(143, 186, 255, 0.72);
+  --lq-border-hover: #93c5fd;
+  --lq-radial: rgba(131, 187, 255, 0.34);
+  --lq-sheen: rgba(255, 255, 255, 0.36);
+
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(38, 119, 212, 0.16));
+  background-size: 200% 200%;
+  border: 1px solid var(--lq-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.btn-liquid-outline:hover {
+  background-position: 100% 50%;
+  background-color: rgba(38, 119, 212, 0.28);
+  color: #ffffff !important;
+  border-color: var(--lq-border-hover);
+  box-shadow:
+    0 12px 30px rgba(23, 105, 194, 0.36),
+    0 0 18px rgba(131, 187, 255, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+/* --------------------------------------------------------------------------
+   VARIANT 4: DARK GLASS (Cyan & Blue Liquid Highlight + Luminous Border)
+   -------------------------------------------------------------------------- */
+.btn-liquid-dark {
+  --lq-glow: rgba(56, 189, 248, 0.35);
+  --lq-border: rgba(131, 187, 255, 0.32);
+  --lq-border-hover: rgba(125, 211, 252, 0.85);
+  --lq-radial: rgba(56, 189, 248, 0.36);
+  --lq-sheen: rgba(186, 230, 253, 0.38);
+
+  border-color: var(--lq-border);
+}
+
+.btn-liquid-dark:hover {
+  border-color: var(--lq-border-hover);
+  box-shadow:
+    0 12px 28px rgba(8, 22, 46, 0.46),
+    0 0 18px rgba(56, 189, 248, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.24);
+}
+
+/* --------------------------------------------------------------------------
+   VARIANT 5: DESTRUCTIVE / CLOSE (Controlled Rose-Amber Glow)
+   -------------------------------------------------------------------------- */
+.btn-liquid-danger {
+  --lq-radial: rgba(251, 113, 133, 0.42);
+  --lq-sheen: rgba(255, 228, 230, 0.4);
+  --lq-border-hover: rgba(251, 113, 133, 0.88);
+}
+
+.btn-liquid-danger:hover {
+  background: linear-gradient(135deg, #be123c, #e11d48) !important;
+  border-color: var(--lq-border-hover) !important;
+  box-shadow:
+    0 12px 28px rgba(225, 29, 72, 0.42),
+    0 0 16px rgba(251, 113, 133, 0.3);
+}
+
+/* Touch & Reduced Motion Accessibility */
+@media (hover: none), (pointer: coarse) {
+  .btn-liquid::before {
+    display: none;
+  }
+
+  .btn-liquid:not(.btn-liquid-abs):hover {
+    translate: none;
+    scale: 1;
+  }
+
+  .btn-liquid:not(.btn-liquid-abs):active {
+    scale: 0.975;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-liquid,
+  .btn-liquid::before,
+  .btn-liquid::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .btn-liquid:hover {
+    translate: none !important;
+    scale: 1 !important;
+  }
+}

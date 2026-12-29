@@ -1,0 +1,654 @@
+
+/* =========================================
+   CAREERS & OPPORTUNITIES
+   Premium Navy Blue + Light Blue Theme
+========================================= */
+
+.career-section {
+    width: 100%;
+    background: #fff;
+    padding: 85px 20px;
+    overflow: hidden;
+    position: relative;
+    font-family: inherit;
+}
+
+.career-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.career-heading {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 55px;
+}
+
+.career-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #168bd0;
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.eyebrow-line {
+    width: 27px;
+    height: 2px;
+    background: #79c9ff;
+}
+
+.career-heading h2 {
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 400;
+    color: #10264b;
+    line-height: 1.2;
+    margin: 0 0 16px;
+    letter-spacing: -1.2px;
+}
+
+.career-heading h2 span {
+    color: #168bd0;
+}
+
+.career-heading p {
+    color: #6b7b90;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+}
+
+
+/* =========================================
+   STATISTICS GRID
+========================================= */
+
+.career-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-bottom: 100px;
+}
+
+
+/* =========================================
+   STATISTIC CARD
+========================================= */
+
+.career-stat-card {
+    position: relative;
+    background: #fff;
+    border: 1px solid #e9eff5;
+    border-radius: 14px;
+    padding: 30px 24px 22px;
+    min-height: 275px;
+    overflow: hidden;
+
+    box-shadow: 0 8px 25px rgba(16, 38, 75, .045);
+
+    transition:
+        transform .45s ease,
+        box-shadow .45s ease,
+        border-color .45s ease;
+}
+
+/* Decorative corner */
+
+.career-stat-card::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    background: #edf8ff;
+    border-radius: 50%;
+    top: -75px;
+    right: -65px;
+    transition: transform .5s ease;
+}
+
+.career-stat-card:hover::before {
+    transform: scale(2.2);
+}
+
+/* Bottom highlight */
+
+.career-stat-card::after {
+    content: "";
+    position: absolute;
+    height: 3px;
+    width: 0;
+    left: 0;
+    bottom: 0;
+    background: #79c9ff;
+    transition: width .45s ease;
+}
+
+.career-stat-card:hover::after {
+    width: 100%;
+}
+
+.career-stat-card:hover {
+    transform: translateY(-10px);
+    border-color: #b8e3ff;
+
+    box-shadow:
+        0 20px 45px rgba(16, 38, 75, .11),
+        0 0 20px rgba(121, 201, 255, .10);
+}
+
+
+/* =========================================
+   ICON BADGE
+========================================= */
+
+.career-icon-box {
+    width: 53px;
+    height: 53px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eaf7ff;
+    border-radius: 12px;
+
+    color: #168bd0;
+
+    position: relative;
+    z-index: 1;
+
+    margin-bottom: 25px;
+
+    transition:
+        background .4s ease,
+        transform .4s ease,
+        color .4s ease;
+}
+
+.career-icon {
+    width: 25px;
+    height: 25px;
+    display: flex;
+}
+
+.career-icon svg {
+    width: 100%;
+    height: 100%;
+    stroke: currentColor;
+}
+
+.career-stat-card:hover .career-icon-box {
+    background: #10264b;
+    color: #79c9ff;
+    transform: rotate(-8deg) scale(1.08);
+}
+
+
+/* =========================================
+   STATISTIC NUMBER
+========================================= */
+
+.career-stat-number {
+    position: relative;
+    z-index: 1;
+
+    font-size: 43px;
+    font-weight: 850;
+    color: #10264b;
+    line-height: 1;
+    margin-bottom: 15px;
+    letter-spacing: -1.5px;
+
+    transition: color .3s ease;
+}
+
+.career-stat-card:hover .career-stat-number {
+    color: #168bd0;
+}
+
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.career-stat-card h3 {
+    position: relative;
+    z-index: 1;
+
+    font-size: 16px;
+    font-weight: 500;
+    color: #10264b;
+
+    margin: 0 0 10px;
+    line-height: 1.4;
+}
+
+.career-stat-card p {
+    position: relative;
+    z-index: 1;
+
+    color: #7b8798;
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin: 0;
+    min-height: 42px;
+}
+
+
+/* =========================================
+   CARD FOOTER
+========================================= */
+
+.career-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 22px;
+    padding-top: 14px;
+
+    border-top: 1px solid #edf1f5;
+
+    position: relative;
+    z-index: 1;
+}
+
+.career-card-bottom span:first-child {
+    color: #168bd0;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.bottom-arrow {
+    color: #79c9ff;
+    font-size: 18px;
+    transition: transform .3s ease;
+}
+
+.career-stat-card:hover .bottom-arrow {
+    transform: translate(4px, -4px);
+}
+
+
+/* =========================================
+   FEATURED PLACEMENT CARD
+========================================= */
+
+.featured-stat {
+    background: #10264b;
+    border-color: #10264b;
+}
+
+.featured-stat::before {
+    background: rgba(121, 201, 255, .10);
+}
+
+.featured-stat .career-icon-box {
+    background: rgba(121, 201, 255, .15);
+    color: #79c9ff;
+}
+
+.featured-stat .career-stat-number,
+.featured-stat h3 {
+    color: #fff;
+}
+
+.featured-stat p {
+    color: #c1cede;
+}
+
+.featured-stat .career-card-bottom {
+    border-color: rgba(255,255,255,.15);
+}
+
+.featured-stat .career-card-bottom span:first-child {
+    color: #79c9ff;
+}
+
+.featured-stat:hover {
+    border-color: #79c9ff;
+}
+
+
+/* =========================================
+   COMPANY PARTNERS HEADING
+========================================= */
+
+.career-companies {
+    position: relative;
+}
+
+.companies-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.companies-label {
+    color: #168bd0;
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.companies-heading h3 {
+    color: #10264b;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 500;
+    margin: 12px 0;
+}
+
+.companies-heading h3 span {
+    color: #168bd0;
+}
+
+.companies-heading p {
+    font-size: 16px;
+    color: #7b8798;
+}
+
+
+/* =========================================
+   COMPANY LOGO SLIDER
+========================================= */
+
+.company-slider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 12px 0;
+    margin-bottom: 12px;
+
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 8%,
+        #000 92%,
+        transparent
+    );
+
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 8%,
+        #000 92%,
+        transparent
+    );
+}
+
+.company-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    gap: 20px;
+    will-change: transform;
+}
+
+
+/* =========================================
+   COMPANY LOGO CARD
+========================================= */
+
+.company-logo-card {
+    /* width: 170px;
+    height: 85px; */
+    width: 220px;
+    height: 110px;
+    flex: 0 0 170px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 18px;
+
+    background: #fff;
+    border: 1px solid #edf1f5;
+    border-radius: 10px;
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease,
+        background .35s ease;
+}
+
+.company-logo-card:hover {
+    transform: translateY(-5px);
+    background: #f5fbff;
+    border-color: #b9e4ff;
+    box-shadow: 0 10px 25px rgba(16, 38, 75, .09);
+}
+
+.company-logo-card img {
+    max-width: 125px;
+    max-height: 43px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+
+    filter: grayscale(100%);
+    opacity: .72;
+
+    transition:
+        filter .35s ease,
+        opacity .35s ease,
+        transform .35s ease;
+}
+
+.company-logo-card:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.06);
+}
+
+
+/* Text fallback */
+
+.company-logo-fallback {
+    color: #18365d;
+    font-size: 16px;
+    font-weight: 850;
+    text-align: center;
+    letter-spacing: -.4px;
+}
+
+
+/* =========================================
+   SLIDER ANIMATION
+========================================= */
+
+.slider-forward .company-track {
+    animation: companyMoveForward 48s linear infinite;
+}
+
+.slider-reverse .company-track {
+    animation: companyMoveReverse 48s linear infinite;
+}
+
+@keyframes companyMoveForward {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes companyMoveReverse {
+    from {
+        transform: translateX(-50%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+
+/* Pause when hovered */
+
+.company-slider:hover .company-track {
+    animation-play-state: paused;
+}
+
+
+/* =========================================
+   COMPANY FOOTER
+========================================= */
+
+.company-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    margin-top: 30px;
+
+    color: #7b8798;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.footer-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #79c9ff;
+    box-shadow: 0 0 0 4px rgba(121,201,255,.15);
+}
+
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media(max-width: 992px) {
+
+    .career-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .career-section {
+        padding: 70px 20px;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media(max-width: 576px) {
+
+    .career-section {
+        padding: 55px 15px;
+    }
+
+    .career-heading {
+        margin-bottom: 35px;
+    }
+
+    .career-heading h2 {
+        font-size: 29px;
+    }
+
+    .career-heading p {
+        font-size: 13px;
+    }
+
+    .career-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 65px;
+    }
+
+    .career-stat-card {
+        padding: 19px 14px 16px;
+        min-height: 245px;
+    }
+
+    .career-icon-box {
+        width: 43px;
+        height: 43px;
+        margin-bottom: 20px;
+    }
+
+    .career-icon {
+        width: 21px;
+        height: 21px;
+    }
+
+    .career-stat-number {
+        font-size: 33px;
+    }
+
+    .career-stat-card h3 {
+        font-size: 13px;
+    }
+
+    .career-stat-card p {
+        font-size: 10px;
+    }
+
+    .career-card-bottom {
+        margin-top: 15px;
+        padding-top: 10px;
+    }
+
+    .career-card-bottom span:first-child {
+        font-size: 8px;
+    }
+
+    .company-logo-card {
+        width: 135px;
+        flex-basis: 135px;
+        height: 72px;
+    }
+
+    .company-logo-card img {
+        max-width: 105px;
+        max-height: 36px;
+    }
+
+    .company-track {
+        gap: 12px;
+    }
+
+    .company-footer {
+        font-size: 9px;
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media(prefers-reduced-motion: reduce) {
+
+    .company-track {
+        animation: none !important;
+        transform: none !important;
+    }
+
+    .career-stat-card,
+    .career-icon-box,
+    .company-logo-card,
+    .company-logo-card img {
+        transition: none !important;
+    }
+
+}

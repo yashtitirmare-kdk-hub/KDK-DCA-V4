@@ -1,0 +1,869 @@
+
+/* =====================================================
+   KDK COLLEGE - PREMIUM ABOUT SECTION
+===================================================== */
+
+.about-section {
+
+    --navy: #102b50;
+    --deep-navy: #091d38;
+    --blue: #1769c2;
+    --light-blue: #eaf2fc;
+    --text: #647187;
+
+    position: relative;
+    width: 100%;
+    padding: 110px 6% 120px;
+
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(23,105,194,0.07),
+            transparent 30%
+        ),
+        #f7f9fc;
+
+    overflow: hidden;
+
+}
+
+
+/* Background decorative circle */
+
+.about-section::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    border: 1px solid rgba(23,105,194,0.07);
+
+    border-radius: 50%;
+
+    top: -280px;
+    right: -150px;
+
+    pointer-events: none;
+
+}
+
+
+.about-section::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    border: 1px solid rgba(23,105,194,0.06);
+
+    border-radius: 50%;
+
+    bottom: -200px;
+    left: -120px;
+
+    pointer-events: none;
+
+}
+
+
+/* Main layout */
+
+.about-container {
+
+    position: relative;
+    z-index: 2;
+
+    max-width: 1380px;
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 0.95fr 1.05fr;
+
+    align-items: center;
+
+    gap: 90px;
+
+}
+
+
+/* =====================================================
+   LEFT IMAGE - PREMIUM PRESENTATION
+===================================================== */
+
+.about-visual {
+
+    position: relative;
+
+    padding: 20px 35px 60px 0;
+
+}
+
+
+.about-image-frame {
+
+    position: relative;
+
+    height: 570px;
+
+    overflow: hidden;
+
+    border-radius: 5px;
+
+    background: #dce5f1;
+
+    box-shadow:
+        0 25px 60px rgba(9,29,56,0.17),
+        0 5px 15px rgba(9,29,56,0.06);
+
+}
+
+
+.about-image-frame img {
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover !important;
+    object-position: center;
+
+    transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+
+}
+
+
+.about-image-frame:hover img {
+
+    transform: scale(1.055);
+
+}
+
+
+/* Elegant image overlay */
+
+.about-image-frame::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        transparent 45%,
+        rgba(9,29,56,0.65) 100%
+    );
+
+    pointer-events: none;
+
+}
+
+
+/* Image caption */
+
+.image-caption {
+
+    position: absolute;
+
+    z-index: 2;
+
+    bottom: 25px;
+    left: 25px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: white;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+}
+
+
+.caption-dot {
+
+    width: 8px;
+    height: 8px;
+
+    background: #64adff;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px #64adff;
+
+}
+
+
+/* Image decorative frame */
+
+.image-accent {
+
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: 150px;
+    height: 150px;
+
+    border-top: 6px solid var(--blue);
+    border-right: 6px solid var(--blue);
+
+    opacity: 0.8;
+
+    z-index: -1;
+
+}
+
+
+/* =====================================================
+   PREMIUM EXPERIENCE BADGE
+===================================================== */
+
+.experience-box {
+
+    position: absolute;
+
+    bottom: 0;
+    right: 0;
+
+    min-width: 295px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 22px;
+
+    padding: 25px 30px;
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #102b50,
+        #174b82
+    );
+
+    border-left: 5px solid #5ca4f4;
+
+    box-shadow:
+        0 20px 40px rgba(9,29,56,0.25);
+
+    z-index: 3;
+
+}
+
+
+.experience-box strong {
+
+    font-family: 'Playfair Display', Georgia, serif;
+
+    font-size: 55px;
+
+    font-weight: 700;
+
+    line-height: 1;
+
+    color: white;
+
+}
+
+
+.experience-box span {
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: #b9d7f9;
+
+}
+
+
+.experience-box h3 {
+
+    font-family: 'Playfair Display', Georgia, serif;
+
+    font-size: 21px;
+
+    font-weight: 600;
+
+    margin-top: 5px;
+
+    color: white;
+
+}
+
+
+/* =====================================================
+   RIGHT CONTENT
+===================================================== */
+
+.about-content {
+
+    max-width: 680px;
+
+}
+
+
+/* Top label */
+
+.about-eyebrow {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    font-size: 1.5rem;
+/* 
+    font-weight: 700; */
+
+    letter-spacing: 3px;
+
+    color: var(--blue);
+
+    margin-bottom: 25px;
+
+}
+
+
+.about-eyebrow span {
+
+    width: 42px;
+    height: 2px;
+
+    background: var(--blue);
+
+}
+
+
+/* Main heading */
+
+.about-content h2 {
+
+    font-family: 'Playfair Display', Georgia, serif;
+
+    font-size: clamp(42px, 4.2vw, 58px);
+
+    font-weight: 600;
+
+    letter-spacing: -1.5px;
+
+    line-height: 1.15;
+
+    color: var(--deep-navy);
+
+    margin-bottom: 25px;
+
+}
+
+
+.about-content h2 span {
+
+    display: block;
+
+    color: var(--blue);
+
+}
+
+
+/* Intro */
+
+.about-intro {
+
+    font-family: 'Playfair Display', Georgia, serif;
+
+    font-size: 19px;
+
+    font-weight: 500;
+
+    line-height: 1.65;
+
+    color: var(--navy);
+
+    padding-left: 20px;
+
+    border-left: 3px solid var(--blue);
+
+    margin-bottom: 22px;
+
+}
+
+
+/* Description */
+
+.about-description {
+
+    font-size: 16px;
+
+    line-height: 2;
+
+    color: var(--text);
+
+    margin-bottom: 15px;
+
+}
+
+
+/* =====================================================
+   INSTITUTIONAL CREDENTIALS
+===================================================== */
+
+.about-credentials {
+
+    margin-top: 35px;
+
+    padding: 25px 0 0;
+
+    border-top: 1px solid #dfe6ef;
+
+}
+
+
+.credentials-heading {
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    color: var(--navy);
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 23px;
+
+}
+
+
+.institution-highlights {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+
+}
+
+
+/* Premium credential cards */
+
+.highlight-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 16px 13px;
+
+    background: rgba(255,255,255,0.85);
+
+    border: 1px solid #e5ebf3;
+
+    border-radius: 5px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition: all 0.35s ease;
+
+}
+
+
+.highlight-item::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 3px;
+
+    background: var(--blue);
+
+    transform: scaleY(0);
+
+    transform-origin: bottom;
+
+    transition: transform 0.35s ease;
+
+}
+
+
+.highlight-item:hover {
+
+    transform: translateY(-5px);
+
+    border-color: rgba(23,105,194,0.3);
+
+    background: white;
+
+    box-shadow:
+        0 12px 28px rgba(16,43,80,0.08);
+
+}
+
+
+.highlight-item:hover::before {
+
+    transform: scaleY(1);
+
+}
+
+
+/* Icon background */
+
+.highlight-icon {
+
+    width: 45px;
+    height: 45px;
+
+    min-width: 45px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 5px;
+
+    background: linear-gradient(
+        135deg,
+        #eaf2fc,
+        #dceaff
+    );
+
+    color: var(--blue);
+
+    font-size: 17px;
+
+    transition: all 0.35s ease;
+
+}
+
+
+.highlight-item:hover .highlight-icon {
+
+    background: var(--navy);
+
+    color: white;
+
+    transform: rotateY(180deg);
+
+}
+
+
+/* Credential text */
+
+.highlight-item h3 {
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    color: var(--navy);
+
+    margin-bottom: 4px;
+
+}
+
+
+.highlight-item p {
+
+    font-size: 14px;
+
+    line-height: 1.4;
+
+    color: #8491a3;
+
+}
+
+
+/* =====================================================
+   PREMIUM CTA
+===================================================== */
+
+.about-footer {
+
+    margin-top: 35px;
+
+    padding: 22px 0 0;
+
+    border-top: 1px solid #dfe6ef;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    flex-wrap: wrap;
+
+}
+
+
+.about-btn {
+
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    padding: 16px 27px;
+
+    background: var(--blue);
+
+    border: 1px solid var(--blue);
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+
+    overflow: hidden;
+
+    transition: all 0.35s ease;
+
+    box-shadow: 0 8px 22px rgba(23,105,194,0.18);
+
+}
+
+
+.about-btn:hover {
+
+    background: var(--navy);
+
+    border-color: var(--navy);
+
+    color: white;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 12px 28px rgba(16,43,80,0.2);
+
+}
+
+
+.about-btn i {
+
+    transition: transform 0.35s ease;
+
+}
+
+
+.about-btn:hover i {
+
+    transform: translateX(7px);
+
+}
+
+
+.about-footer-note {
+
+    font-family: 'Playfair Display', Georgia, serif;
+
+    font-size: 14px;
+
+    font-style: italic;
+
+    color: #8190a4;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .about-container {
+
+        gap: 45px;
+
+    }
+
+    .about-image-frame {
+
+        height: 480px;
+
+    }
+
+    .about-content h2 {
+
+        font-size: 43px;
+
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .about-section {
+
+        padding: 70px 25px;
+
+    }
+
+    .about-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 55px;
+
+    }
+
+    .about-visual {
+
+        max-width: 560px;
+
+        width: 100%;
+
+        margin: auto;
+
+    }
+
+    .about-image-frame {
+
+        height: 420px;
+
+    }
+
+    .about-content {
+
+        max-width: 100%;
+
+    }
+
+    .about-content h2 {
+
+        font-size: 42px;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .about-section {
+
+        padding: 50px 18px;
+
+    }
+
+    .about-image-frame {
+
+        height: 310px;
+
+    }
+
+    .experience-box {
+
+        min-width: 235px;
+
+        padding: 18px 20px;
+
+    }
+
+    .experience-box strong {
+
+        font-size: 42px;
+
+    }
+
+    .about-content h2 {
+
+        font-size: 34px;
+
+    }
+
+    .about-intro {
+
+        font-size: 16px;
+
+    }
+
+    .about-description {
+
+        font-size: 13px;
+
+    }
+
+    .institution-highlights {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .highlight-item {
+
+        padding: 14px;
+
+    }
+
+    .about-footer {
+
+        gap: 17px;
+
+    }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .about-image-frame img,
+    .highlight-item,
+    .highlight-icon,
+    .about-btn,
+    .about-btn i {
+
+        transition: none !important;
+
+    }
+
+}

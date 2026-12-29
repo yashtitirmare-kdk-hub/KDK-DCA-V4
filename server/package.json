@@ -1,0 +1,19 @@
+{
+  "name": "kdk-college-chatbot-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Isolated, website-grounded KDK College chatbot API",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0"
+  }
+}

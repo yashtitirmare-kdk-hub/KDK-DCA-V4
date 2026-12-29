@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Admission Enquiry | XYZ College Pune</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/liquid-buttons.css">
+  <link rel="stylesheet" href="css/chatbot-widget.css">
+
+  <style>
+    .admission-page {
+      min-height: 100vh;
+      padding: 110px 7%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      background: linear-gradient(135deg,#101d33,#174c80);
+    }
+
+    .admission-page-content {
+      color: white;
+    }
+
+    .admission-page-content h1 {
+      font-family: 'Playfair Display',serif;
+      font-size: clamp(42px,5vw,65px);
+      line-height: 1.2;
+    }
+
+    .admission-page-content h1 span {
+      color: #83bbff;
+    }
+
+    .admission-page-content p {
+      color: #c5d5e8;
+      margin-top: 20px;
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    .admission-page-form {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+    }
+
+    .admission-page-form h2 {
+      font-family: 'Playfair Display',serif;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .admission-page-form > p {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 25px;
+    }
+
+    .back-home {
+      display: inline-block;
+      margin-top: 30px;
+      color: #91c5ff;
+      font-size: 13px;
+    }
+
+    @media(max-width:750px) {
+      .admission-page {
+        grid-template-columns: 1fr;
+        padding: 120px 6% 60px;
+      }
+
+      .admission-page-form {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="admission-page">
+
+    <div class="admission-page-content">
+
+      <div class="achievement-tag">
+        42+ YEARS OF EXCELLENCE
+      </div>
+
+      <h1>
+        Your Future.<br>
+        Your Dreams.<br>
+        <span>Your Journey.</span>
+      </h1>
+
+      <p>
+        Welcome to KDK College, Nagpur, Maharashtra.
+
+        Admissions Open 2027–28.
+
+        Submit your admission enquiry and request
+        information about our academic programs.
+      </p>
+
+      <a href="index.html" class="back-home">
+        ← Back to Homepage
+      </a>
+
+    </div>
+
+
+    <div class="admission-page-form">
+
+      <p class="section-label">
+        KDK COLLEGE · NAGPUR
+      </p>
+
+      <h2>Admission Enquiry</h2>
+
+      <p>
+        Please enter your details.
+        All fields are required.
+      </p>
+
+      <form id="admissionForm">
+
+        <div class="form-group">
+          <label for="studentName">Full Name *</label>
+          <input
+            type="text"
+            id="studentName"
+            placeholder="Enter full name"
+            minlength="2"
+            maxlength="80"
+            required>
+        </div>
+
+        <!-- <div class="form-group">
+          <label for="studentEmail">Email Address *</label>
+          <input
+            type="email"
+            id="studentEmail"
+            placeholder="Enter email address"
+            required>
+        </div> -->
+
+        <div class="form-group">
+          <label for="studentWhatsApp">WhatsApp Number *</label>
+          <input
+            type="tel"
+            id="studentWhatsApp"
+            placeholder="10-digit mobile number"
+            inputmode="numeric"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="course">Course Enquiry *</label>
+
+          <select id="course" required>
+            <option value="">Select Course</option>
+            <option value="MCA">MCA</option>
+            <option value="BCA">BCA</option>
+            <option value="BBA">BBA</option>
+          </select>
+        </div>
+
+        <button type="submit" class="submit-button">
+          Submit Admission Enquiry ↗
+        </button>
+
+        <div id="formMessage" role="status"
+             aria-live="polite"></div>
+
+      </form>
+
+    </div>
+
+  </section>
+
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbwBrRnieh6iZcvkmmr10n0yREm-zBlmqntOzbYZGQK-aypwFXMTOi-VaSvziesxF61o/exec"; 
+
+const form = document.getElementById("admissionForm");
+const statusBox = document.getElementById("formMessage");
+const btnAdmSubmit = document.getElementById("admissionSubmitBtn");
+
+let messageTimer;
+
+// Automatically hide success/error messages after 5 seconds
+function clearStatusMessage() {
+    clearTimeout(messageTimer);
+
+    messageTimer = setTimeout(() => {
+        statusBox.textContent = "";
+        statusBox.className = "";
+    }, 5000);
+}
+
+form.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("studentName").value.trim();
+   // const email = document.getElementById("studentEmail").value.trim();
+    const whatsapp = document.getElementById("studentWhatsApp").value.trim();
+    const course = document.getElementById("course").value;
+
+    // HTML validation
+    if (!this.checkValidity()) {
+        this.reportValidity();
+        return;
+    }
+
+    // WhatsApp validation
+    if (!/^[0-9]{10}$/.test(whatsapp)) {
+        statusBox.className = "error";
+        statusBox.textContent =
+            "Please enter a valid 10-digit WhatsApp number.";
+
+        clearStatusMessage();
+        return;
+    }
+
+    const data = {
+        name: name,
+       // email: email,
+        mobile: whatsapp,
+        field: course
+    };
+
+    btnAdmSubmit.disabled = true;
+    btnAdmSubmit.textContent = "Submitting...";
+
+    statusBox.className = "";
+    statusBox.textContent = "";
+    clearTimeout(messageTimer);
+
+    try {
+
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain;charset=UTF-8"
+            },
+            body: JSON.stringify(data),
+            redirect: "follow"
+        });
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const result = await response.json();
+
+        if (result.success) {
+
+            statusBox.className = "success";
+            // statusBox.textContent =
+            //     result.message ||
+            //     "Thank you " + name +
+            //     "! Your " + course +
+            //     " enquiry has been submitted successfully.";
+
+            statusBox.textContent = "Thank you, " + name + "! We have successfully received your enquiry for " 
+            + course + ". Our Department of Computer Applications Admission Team will review your information and contact you shortly to guide you through the admission process and provide further details.";
+
+            form.reset();
+
+        } else {
+
+            statusBox.className = "error";
+            statusBox.textContent =
+                result.message || "Submission failed. Please try again.";
+
+        }
+
+        clearStatusMessage();
+
+    } catch (error) {
+
+        statusBox.className = "error";
+        statusBox.textContent =
+            "Could not confirm submission. Unexpected error ocurred.Please retry later. Error: " +
+            error.message;
+
+        clearStatusMessage();
+
+    } finally {
+
+        btnAdmSubmit.disabled = false;
+        btnAdmSubmit.textContent = "Submit Enquiry";
+
+    }
+
+});
+
+
+  </script>
+  <!-- <script>
+    document.getElementById("admissionForm")
+      .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name =
+          document.getElementById("studentName").value.trim();
+
+        const email =
+          document.getElementById("studentEmail").value.trim();
+
+        const whatsapp =
+          document.getElementById("studentWhatsApp").value.trim();
+
+        const course =
+          document.getElementById("course").value;
+
+        const message =
+          document.getElementById("formMessage");
+
+        if (!this.checkValidity()) {
+          this.reportValidity();
+          return;
+        }
+
+        if (!/^[0-9]{10}$/.test(whatsapp)) {
+          message.className = "error";
+          message.textContent =
+            "Please enter a valid 10-digit WhatsApp number.";
+          return;
+        }
+
+        // Demo only: no information is transmitted.
+
+        message.className = "success";
+
+        message.textContent =
+          "Thank you " + name +
+          "! Your " + course +
+          " enquiry is validated. Please note this is a demo; " +
+          "your information has not been sent to the college.";
+
+        // console.log({
+        //   name,          
+        //   whatsapp,
+        //   course
+        // });
+
+        this.reset();
+
+      });
+  </script> -->
+
+<div id="kdk-chat-root"></div>
+<script src="https://cdn.jsdelivr.net/npm/marked@18.4.4/lib/marked.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.2/dist/purify.min.js"></script>
+<script src="js/chatbot-widget.js" data-api-base="http://localhost:3001"></script>
+<script src="js/liquid-buttons.js"></script>
+</body>
+</html>

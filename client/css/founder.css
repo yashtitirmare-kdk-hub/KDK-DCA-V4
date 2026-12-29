@@ -1,0 +1,949 @@
+
+/* =================================
+   COMMON CSS
+================================= */
+
+/* * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+img {
+    max-width: 100%;
+} */
+
+
+/* =================================
+   SECTION 1: INSPIRATION
+================================= */
+
+.inspiration-section {
+    width: 100%;
+    background: #e9edf7;
+}
+
+
+/* Top College Image */
+
+.inspiration-banner {
+    width: 100%;
+    height: 660px;
+    overflow: hidden;
+}
+
+.inspiration-banner img {
+    width: 100%;
+    height: 100%;
+    /* object-fit: cover; */
+    object-fit: fill;
+    display: block;
+    object-position: center;
+}
+
+
+/* Inspiration Content */
+
+.inspiration-content {
+    width: 100%;
+    min-height: 440px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 30px 5% 35px;
+    gap: 35px;
+}
+
+
+/* Founder's Message */
+
+.message-content {
+    width: 60%;
+}
+
+.message-content h1 {
+    font-family: Georgia, serif;
+
+    font-size: 60px;
+    font-weight: 400;
+
+    color: #405577;
+    line-height: 1.1;
+}
+
+.message-line {
+    width: 100%;
+    height: 3px;
+
+    background: #a8a8a8;
+
+    margin-bottom: 40px;
+}
+
+.message-content h2 {
+    font-size: 27px;
+    font-weight: 600;
+
+    color: #777;
+
+    margin-bottom: 12px;
+}
+
+.message-content p {
+    font-size: 18px;
+    line-height: 1.5;
+
+    text-align: justify;
+    color: #444;
+}
+
+
+/* Founder Profile */
+
+.founder-profile {
+    width: 35%;
+    max-width: 350px;
+
+    text-align: center;
+
+    position: relative;
+    margin-top: 10px;
+}
+
+.founder-image-circle {
+    width: 270px;
+    height: 270px;
+
+    border: 9px solid white;
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    margin: auto;
+
+    position: relative;
+    z-index: 2;
+}
+
+.founder-image-circle img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center top;
+}
+
+
+/* Blue Name Background */
+
+.founder-name {
+    width: 100%;
+
+    background: #9db5df;
+
+    padding: 15px 5px 12px;
+
+    /* margin-top: -35px; */
+
+    position: relative;
+    z-index: 1;
+
+    /* transform: rotate(-4deg); */
+}
+
+.founder-name h3 {
+    font-size: 17px;
+    font-weight: 700;
+
+    color: #333;
+}
+
+.founder-profile > p {
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+
+/* =================================
+   SECTION 2: OUR STRENGTH
+================================= */
+
+.strength-section {
+    width: 100%;
+    min-height: 800px;
+
+    background: #e9edf7;
+
+    position: relative;
+
+    padding: 50px 5%;
+}
+
+
+/* College Logo */
+
+.college-logo {
+    position: absolute;
+
+    top: 50px;
+    right: 0;
+
+    width: 420px;
+}
+
+.college-logo img {
+    width: 100%;
+    display: block;
+}
+
+
+/* Main Container */
+
+.main-container {
+    max-width: 1250px;
+
+    margin: 100px auto 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 40px;
+}
+
+
+/* Main Image */
+
+.main-image-wrapper {
+    width: 55%;
+    max-width: 550px;
+
+    aspect-ratio: 1 / 1;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.blue-circle {
+    position: absolute;
+
+    width: 98%;
+    height: 88%;
+
+    background: #9db5df;
+
+    border-radius: 50%;
+
+    bottom: 0;
+    left: 0;
+}
+
+.main-image {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+
+/* Main Text */
+
+.main-content {
+    width: 42%;
+    max-width: 430px;
+
+    padding-top: 30px;
+}
+
+.main-content h1 {
+    font-family: Georgia, serif;
+
+    font-size: 55px;
+    font-weight: 400;
+
+    line-height: 0.95;
+
+    color: #405577;
+
+    margin-bottom: 15px;
+}
+
+.heading-line {
+    width: 100%;
+    height: 5px;
+
+    background: #9db5df;
+
+    margin-bottom: 12px;
+}
+
+.main-content h2 {
+    font-size: 23px;
+    font-weight: 700;
+
+    line-height: 1.3;
+}
+
+.main-content p {
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.bottom-line {
+    width: 100%;
+    height: 5px;
+
+    background: #9db5df;
+
+    margin-top: 12px;
+}
+
+
+/* =================================
+   BOTTOM MEMBERS SECTION
+================================= */
+
+.members-section {
+    width: 100%;
+
+    background: #fff;
+
+    padding: 40px 20px 35px;
+}
+
+.members-container {
+    max-width: 800px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 35px;
+}
+
+
+/* Member Cards */
+
+.member-card {
+    width: 250px;
+    text-align: center;
+}
+
+.member-card img {
+    width: 100%;
+    height: 250px;
+
+    object-fit: cover;
+    object-position: center top;
+
+    display: block;
+
+    margin-bottom: 8px;
+}
+
+.member-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+
+    color: #333;
+}
+
+.member-card p {
+    font-size: 12px;
+
+    color: #444;
+
+    margin-top: 5px;
+}
+
+
+/* Divider */
+
+.vertical-divider {
+    width: 5px;
+    height: 290px;
+
+    background: #9db5df;
+
+    flex-shrink: 0;
+}
+
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+
+    .inspiration-banner {
+        height: 450px;
+    }
+
+    .inspiration-content {
+        gap: 20px;
+    }
+
+    .message-content h1 {
+        font-size: 45px;
+    }
+
+    .message-content p {
+        font-size: 16px;
+    }
+
+    .founder-image-circle {
+        width: 220px;
+        height: 220px;
+    }
+
+    .college-logo {
+        width: 300px;
+        top: 25px;
+    }
+
+    .main-container {
+        margin-top: 130px;
+        gap: 25px;
+    }
+
+    .main-content h1 {
+        font-size: 42px;
+    }
+
+    .main-content h2 {
+        font-size: 19px;
+    }
+
+    .main-content p {
+        font-size: 16px;
+    }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+
+    /* Inspiration */
+
+    .inspiration-banner {
+        height: 280px;
+    }
+
+    .inspiration-content {
+        flex-direction: column;
+        padding: 30px 20px;
+        gap: 35px;
+    }
+
+    .message-content {
+        width: 100%;
+    }
+
+    .message-content h1 {
+        font-size: 42px;
+    }
+
+    .message-line {
+        margin-bottom: 25px;
+    }
+
+    .message-content h2 {
+        font-size: 22px;
+    }
+
+    .message-content p {
+        font-size: 15px;
+    }
+
+    .founder-profile {
+        width: 100%;
+    }
+
+    .founder-image-circle {
+        width: 230px;
+        height: 230px;
+    }
+
+    /* Strength */
+
+    .strength-section {
+        min-height: auto;
+        padding: 25px 20px 40px;
+    }
+
+    .college-logo {
+        position: relative;
+
+        top: auto;
+        right: auto;
+
+        width: 240px;
+
+        margin-left: auto;
+        margin-bottom: 40px;
+    }
+
+    .main-container {
+        margin-top: 0;
+
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .main-image-wrapper {
+        width: 100%;
+        max-width: 380px;
+    }
+
+    .main-content {
+        width: 100%;
+        max-width: 380px;
+        padding-top: 10px;
+    }
+
+    .main-content h1 {
+        font-size: 42px;
+    }
+
+    .main-content h2 {
+        font-size: 20px;
+    }
+
+    .main-content p {
+        font-size: 16px;
+    }
+
+    /* Members */
+
+    .members-container {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .member-card {
+        width: 100%;
+        max-width: 270px;
+    }
+
+    .member-card img {
+        height: 270px;
+    }
+
+    .vertical-divider {
+        width: 80%;
+        height: 4px;
+    }
+
+}
+
+
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition: opacity 0.8s ease,
+                transform 0.8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+/* =================================
+   LEADERSHIP SECTION HEADING
+================================= */
+
+.members-section {
+    background: #e9edf7;
+    padding: 65px 20px 60px;
+    overflow: hidden;
+}
+
+.members-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.members-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: #405577;
+    margin-bottom: 15px;
+}
+
+.members-heading-line {
+    width: 90px;
+    height: 4px;
+    background: #9db5df;
+    margin: 0 auto 18px;
+    border-radius: 5px;
+}
+
+.members-heading p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* =================================
+   MEMBER IMAGE DESIGN
+================================= */
+
+.member-card {
+    width: 250px;
+    text-align: center;
+    transition: transform 0.4s ease;
+}
+
+.member-image-wrapper {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background: #e9edf7;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.member-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+
+    transition:
+        transform 0.7s ease,
+        filter 0.5s ease;
+}
+
+/* Image Hover Animation */
+
+.member-card:hover .member-image-wrapper img {
+    transform: scale(1.08);
+    filter: brightness(1.05);
+}
+
+.member-card:hover {
+    transform: translateY(-7px);
+}
+
+.member-card h3 {
+    font-size: 17px;
+    color: #405577;
+    margin-bottom: 7px;
+    transition: color 0.3s ease;
+}
+
+.member-card:hover h3 {
+    color: #7899cf;
+}
+
+.member-card p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #666;
+}
+
+
+/* =================================
+   READ MORE BUTTON
+================================= */
+
+.about-read-more {
+    text-align: center;
+    margin-top: 45px;
+}
+
+.read-more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 13px 28px;
+
+    background: #405577;
+    color: #fff;
+
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+
+    border-radius: 4px;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.read-more-btn:hover {
+    background: #7899cf;
+    color: #fff;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 20px rgba(64,85,119,0.2);
+}
+
+.read-more-btn .arrow {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.read-more-btn:hover .arrow {
+    transform: translateX(6px);
+}
+
+
+/* =================================
+   IMAGE REVEAL ANIMATION
+================================= */
+
+.main-image-wrapper,
+.founder-image-circle,
+.member-image-wrapper {
+    overflow: hidden;
+}
+
+.main-image {
+    transition: transform 1s ease;
+}
+
+.main-image-wrapper.show .main-image {
+    animation: imageReveal 1.2s ease forwards;
+}
+
+@keyframes imageReveal {
+
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* Founder Image Animation */
+
+.founder-image-circle img {
+    transition: transform 0.8s ease;
+}
+
+.founder-profile:hover .founder-image-circle img {
+    transform: scale(1.08);
+}
+
+
+/* =================================
+   TEXT REVEAL ANIMATION
+================================= */
+
+.message-content,
+.founder-profile,
+.main-content,
+.members-heading,
+.member-card,
+.about-read-more {
+    will-change: opacity, transform;
+}
+
+.message-content.show h1,
+.main-content.show h1 {
+    animation: textSlideUp 0.8s ease both;
+}
+
+.message-content.show h2,
+.main-content.show h2 {
+    animation: textSlideUp 0.9s ease both;
+}
+
+.message-content.show p,
+.main-content.show p {
+    animation: textSlideUp 1s ease both;
+}
+
+.founder-profile.show {
+    animation: profileReveal 1s ease both;
+}
+
+.member-card.show {
+    animation: profileReveal 0.9s ease both;
+}
+
+.members-heading.show,
+.about-read-more.show {
+    animation: textSlideUp 0.9s ease both;
+}
+
+@keyframes textSlideUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes profileReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+
+    .members-section {
+        padding: 45px 20px;
+    }
+
+    .members-heading {
+        margin-bottom: 30px;
+    }
+
+    .members-heading h2 {
+        font-size: 29px;
+    }
+
+    .members-heading p {
+        font-size: 14px;
+    }
+
+    .member-card {
+        max-width: 270px;
+    }
+
+    .member-image-wrapper {
+        height: 270px;
+    }
+
+    .about-read-more {
+        margin-top: 30px;
+    }
+
+    .read-more-btn {
+        padding: 12px 23px;
+        font-size: 14px;
+    }
+
+}
+
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reveal,
+    .member-card,
+    .member-image-wrapper img,
+    .main-image,
+    .read-more-btn,
+    .founder-image-circle img {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+
+
+/* heading css */
+/* MAIN SECTION HEADING */
+
+.main-section-heading {
+    width: 100%;
+    text-align: center;
+    padding: 55px 20px 35px;
+    background: #e9edf7;
+}
+
+.main-section-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: #405577;
+    margin-bottom: 15px;
+}
+
+.main-heading-line {
+    width: 90px;
+    height: 4px;
+    background: #9db5df;
+    margin: 0 auto 18px;
+    border-radius: 5px;
+}
+
+.main-section-heading p {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+
+    .main-section-heading {
+        padding: 35px 20px 25px;
+    }
+
+    .main-section-heading h1 {
+        font-size: 29px;
+    }
+
+    .main-section-heading p {
+        font-size: 14px;
+    }
+
+}

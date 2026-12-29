@@ -1,0 +1,465 @@
+
+/* ========================================
+   FULL WIDTH NEWSPAPER MEDIA WALL
+======================================== */
+
+.press-wall {
+    width: 100%;
+    padding: 85px 0 65px;
+    background: #fff;
+    overflow: hidden;
+    position: relative;
+    font-family: inherit;
+}
+
+
+/* HEADING */
+
+.press-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 55px;
+    padding: 0 20px;
+}
+
+.press-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #10264b;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    margin-bottom: 17px;
+}
+
+.press-eyebrow span {
+    width: 35px;
+    height: 3px;
+    border-radius: 5px;
+    background: #79c9ff;
+}
+
+.press-heading h2 {
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 500;
+    color: #10264b;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin: 0 0 18px;
+}
+
+.press-heading h2 span {
+    color: #168bd0;
+}
+
+.press-heading p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #718096;
+    margin: 0;
+}
+
+
+/* ========================================
+   NEWSROOM BACKGROUND
+======================================== */
+
+.press-newsroom {
+    width: 100%;
+    position: relative;
+    padding: 28px 0;
+    background: #f3f7fb;
+
+    background-image:
+        radial-gradient(#d8e5ef 0.7px, transparent 0.7px);
+
+    background-size: 14px 14px;
+
+    border-top: 1px solid #e7edf4;
+    border-bottom: 1px solid #e7edf4;
+}
+
+
+/* ========================================
+   SLIDER ROWS
+======================================== */
+
+.press-row {
+    width: 100%;
+    overflow: hidden;
+    margin: 0 0 25px;
+    position: relative;
+
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 5%,
+        #000 95%,
+        transparent
+    );
+
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 5%,
+        #000 95%,
+        transparent
+    );
+}
+
+.press-row:last-child {
+    margin-bottom: 0;
+}
+
+
+/* MOVING TRACK */
+
+.press-track {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    width: max-content;
+
+    animation: pressScroll 55s linear infinite;
+
+    will-change: transform;
+}
+
+.press-row.reverse .press-track {
+    animation-name: pressScrollReverse;
+    animation-duration: 65s;
+}
+
+
+/* PAUSE ON HOVER */
+
+.press-newsroom:hover .press-track {
+    animation-play-state: paused;
+}
+
+
+/* ANIMATION */
+
+@keyframes pressScroll {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+
+}
+
+@keyframes pressScrollReverse {
+
+    from {
+        transform: translateX(-50%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+
+}
+
+
+/* ========================================
+   NEWSPAPER IMAGE CARD
+======================================== */
+
+.press-paper {
+    position: relative;
+    flex-shrink: 0;
+
+    width: 310px;
+    height: 220px;
+
+    padding: 10px;
+
+    background: #fff;
+
+    border: 1px solid #d9dfe5;
+
+    box-shadow:
+        0 5px 12px rgba(16,38,75,.08),
+        0 15px 30px rgba(16,38,75,.06);
+
+    cursor: zoom-in;
+
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease;
+
+    overflow: hidden;
+}
+
+.press-paper:nth-child(even) {
+    transform: rotate(1deg);
+}
+
+.press-paper:nth-child(odd) {
+    transform: rotate(-1deg);
+}
+
+.press-paper:hover {
+    transform: translateY(-9px) rotate(0deg) scale(1.04);
+
+    box-shadow:
+        0 12px 25px rgba(16,38,75,.16),
+        0 25px 45px rgba(16,38,75,.12);
+
+    z-index: 5;
+}
+
+
+/* NEWSPAPER IMAGE */
+
+.press-paper img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    object-fit: contain;
+
+    background: #f8f8f6;
+
+    transition: filter .4s ease;
+}
+
+.press-paper:hover img {
+    filter: contrast(1.04);
+}
+
+
+/* NEWSPAPER LABEL */
+
+.press-paper-label {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+
+    padding: 9px 12px;
+
+    background: rgba(16,38,75,.92);
+    color: #fff;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .8px;
+
+    text-transform: uppercase;
+
+    opacity: 0;
+    transform: translateY(8px);
+
+    transition: all .3s ease;
+}
+
+.press-paper:hover .press-paper-label {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.press-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-top: 45px;
+    padding: 0 15px;
+}
+
+.press-footer p {
+    color: #10264b;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-align: center;
+    margin: 0;
+}
+
+.press-footer-line {
+    width: 55px;
+    height: 2px;
+    background: #79c9ff;
+}
+
+
+/* ========================================
+   LIGHTBOX
+======================================== */
+
+.press-lightbox {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(7,18,37,.94);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    padding: 50px 25px;
+
+    z-index: 99999;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity .3s ease,
+                visibility .3s ease;
+}
+
+.press-lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.press-lightbox-content {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+}
+
+.press-lightbox-content img {
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    background: #fff;
+    padding: 8px;
+    box-shadow: 0 15px 60px rgba(0,0,0,.4);
+}
+
+.press-lightbox-content p {
+    color: #fff;
+    font-size: 14px;
+    margin-top: 18px;
+    font-weight: 700;
+}
+
+.press-close,
+.press-prev,
+.press-next {
+    border: 0;
+    background: #fff;
+    color: #10264b;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+    font-size: 23px;
+
+    cursor: pointer;
+
+    transition: background .3s ease,
+                color .3s ease,
+                transform .3s ease;
+
+    flex-shrink: 0;
+}
+
+.press-close:hover,
+.press-prev:hover,
+.press-next:hover {
+    background: #79c9ff;
+    color: #10264b;
+    transform: scale(1.1);
+}
+
+.press-close {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media(max-width: 768px) {
+
+    .press-wall {
+        padding: 60px 0 45px;
+    }
+
+    .press-heading {
+        margin-bottom: 35px;
+    }
+
+    .press-heading h2 {
+        font-size: 36px;
+    }
+
+    .press-heading p {
+        font-size: 13px;
+    }
+
+    .press-newsroom {
+        padding: 23px 0;
+    }
+
+    .press-paper {
+        width: 245px;
+        height: 185px;
+    }
+
+    .press-track {
+        gap: 18px;
+        animation-duration: 40s;
+    }
+
+    .press-row.reverse .press-track {
+        animation-duration: 48s;
+    }
+
+    .press-lightbox {
+        gap: 8px;
+        padding: 50px 10px;
+    }
+
+    .press-prev,
+    .press-next {
+        width: 34px;
+        height: 34px;
+        font-size: 17px;
+    }
+
+    .press-footer p {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .press-footer-line {
+        width: 22px;
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+
+    .press-track {
+        animation: none !important;
+        transform: none !important;
+    }
+
+    .press-paper,
+    .press-paper img {
+        transition: none;
+    }
+
+}
