@@ -7,9 +7,10 @@
   const root = document.getElementById('kdk-chat-root');
   if (!root) return;
 
-  const welcomeText = 'Hello! Welcome to KDKCE College.\n\nI\'m your KDKCE DCA AI Assistant. I can help you explore our faculty, academics, placements, recruiting companies, student projects, facilities and other information available on this website.\n\nWhat would you like to know?';
+  const welcomeText = 'Hello! \n\n Welcome to <b> KDK College of Engineering, Nagpur </b>.\n\n I\'m your <b>Department of Computer Application AI Assistant</b>. \n\n I can help you explore our faculty, academics, placements, recruiting companies, student projects, facilities and other information available on this website.\n\nWhat would you like to know?';
   const suggestions = [
     'Who is the Principal?',
+    'Who is the Vice-Principal?',
     'Who is the HOD of Computer Applications?',
     'Who are the MCA faculty members?',
     'What is the highest placement package?',
@@ -24,10 +25,172 @@
   let activeAnimation = null;
   let activeRequest = null;
 
+  // root.innerHTML = `
+  //   <button class="kdk-chat-launcher" type="button" aria-label="Open KDKCE DCA AI Assistant" aria-expanded="false" aria-controls="kdk-chat-window">
+  //     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.8A2.8 2.8 0 0 1 6.8 3h10.4A2.8 2.8 0 0 1 20 5.8v7.4a2.8 2.8 0 0 1-2.8 2.8h-5.1L7 20v-4H6.8A2.8 2.8 0 0 1 4 13.2V5.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 8h8M8 11.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  //   </button>
+  //   <section class="kdk-chat-window" id="kdk-chat-window" aria-label="KDKCE DCA AI Assistant" aria-live="polite" hidden>
+  //     <header class="kdk-chat-header">
+  //       <span class="kdk-chat-avatar"><img src="./assets/images/kdk_logo.png" alt="KDK College logo"></span>
+  //       <span class="kdk-chat-heading"><strong>KDKCE DCA AI Assistant</strong><span class="kdk-chat-status">Website assistant</span></span>
+  //       <span class="kdk-chat-head-actions">
+  //         <button class="kdk-chat-icon-button kdk-chat-minimize" type="button" aria-label="Minimize chat"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  //         <button class="kdk-chat-icon-button kdk-chat-close" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  //       </span>
+  //     </header>
+  //     <div class="kdk-chat-toolbar"><button class="kdk-chat-clear" type="button">Clear conversation</button></div>
+  //     <div class="kdk-chat-messages" role="log" aria-label="Conversation messages"></div>
+  //     <form class="kdk-chat-form">
+  //       <input class="kdk-chat-input" type="text" maxlength="1200" autocomplete="off" placeholder="Ask about KDK College…" aria-label="Your message" required>
+  //       <button class="kdk-chat-send" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none"><path d="m4 11 16-7-6 16-3.4-7.1L4 11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m10.6 12.9 4.2-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  //     </form>
+  //     <div class="kdk-chat-notice">Answers are grounded in information available on this website.</div>
+  //   </section>`;
   root.innerHTML = `
-    <button class="kdk-chat-launcher" type="button" aria-label="Open KDKCE DCA AI Assistant" aria-expanded="false" aria-controls="kdk-chat-window">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.8A2.8 2.8 0 0 1 6.8 3h10.4A2.8 2.8 0 0 1 20 5.8v7.4a2.8 2.8 0 0 1-2.8 2.8h-5.1L7 20v-4H6.8A2.8 2.8 0 0 1 4 13.2V5.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 8h8M8 11.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-    </button>
+  
+
+
+<button class="kdk-chat-launcher"
+        type="button"
+        aria-label="Ask me"
+        aria-expanded="false"
+        aria-controls="kdk-chat-window">
+
+  <span class="kdk-robot">
+    <svg viewBox="0 0 160 180"
+         xmlns="http://www.w3.org/2000/svg"
+         aria-hidden="true">
+
+      <defs>
+        <!-- Premium ceramic shell -->
+        <linearGradient id="kdkShell" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="55%" stop-color="#EAF4FC"/>
+          <stop offset="100%" stop-color="#A9C9E5"/>
+        </linearGradient>
+
+        <!-- Navy glass visor -->
+        <linearGradient id="kdkVisor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#214D7B"/>
+          <stop offset="100%" stop-color="#091B32"/>
+        </linearGradient>
+
+        <!-- Blue metallic accents -->
+        <linearGradient id="kdkMetal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#79C9FF"/>
+          <stop offset="100%" stop-color="#1769C2"/>
+        </linearGradient>
+
+        <filter id="kdkEyeGlow">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Antenna -->
+      <path d="M80 15 V24"
+            stroke="#1769C2"
+            stroke-width="5"
+            stroke-linecap="round"/>
+
+      <circle cx="80" cy="11" r="5"
+              fill="#79C9FF"
+              class="kdk-antenna"/>
+
+      <!-- Headset arc -->
+      <path d="M25 77 Q20 19 80 19 Q140 19 135 77"
+            fill="none"
+            stroke="#1769C2"
+            stroke-width="8"
+            stroke-linecap="round"/>
+
+      <!-- Main ceramic head -->
+      <path d="M80 29
+               C43 29 23 48 23 83
+               L23 103
+               C23 121 40 134 80 134
+               C120 134 137 121 137 103
+               L137 83
+               C137 48 117 29 80 29Z"
+            fill="url(#kdkShell)"
+            stroke="#A9C9E5"
+            stroke-width="1.5"/>
+
+      <!-- Side headset pieces -->
+      <rect x="14" y="72" width="17" height="34"
+            rx="8" fill="url(#kdkMetal)"/>
+
+      <rect x="129" y="72" width="17" height="34"
+            rx="8" fill="url(#kdkMetal)"/>
+
+      <!-- Visor -->
+      <path d="M35 69
+               Q35 56 49 56
+               H111
+               Q125 56 125 69
+               V99
+               Q125 116 108 116
+               H52
+               Q35 116 35 99Z"
+            fill="url(#kdkVisor)"/>
+
+      <!-- Visor reflection -->
+      <path d="M48 65 Q66 59 91 61"
+            stroke="#79C9FF"
+            stroke-width="2"
+            opacity=".25"
+            fill="none"
+            stroke-linecap="round"/>
+
+      <!-- Eyes -->
+      <g class="kdk-robot-eyes" filter="url(#kdkEyeGlow)">
+        <ellipse cx="62" cy="84" rx="5" ry="8"
+                 fill="#79C9FF"/>
+        <ellipse cx="98" cy="84" rx="5" ry="8"
+                 fill="#79C9FF"/>
+      </g>
+
+      <!-- Digital smile -->
+      <path d="M70 101 Q80 110 90 101"
+            fill="none"
+            stroke="#79C9FF"
+            stroke-width="3"
+            stroke-linecap="round"/>
+
+      <!-- Neck -->
+      <path d="M67 133 H93 V143 H67Z"
+            fill="#1769C2"/>
+
+      <!-- Shoulder body -->
+      <path d="M35 169
+               Q38 143 65 140
+               H95
+               Q122 143 125 169
+               L125 177
+               H35Z"
+            fill="url(#kdkShell)"
+            stroke="#A9C9E5"
+            stroke-width="1.5"/>
+
+      <!-- Chest detail -->
+      <rect x="70" y="150" width="20" height="4"
+            rx="2" fill="#1769C2"/>
+
+      <circle cx="80" cy="163" r="4"
+              fill="#79C9FF"/>
+
+    </svg>
+  </span>
+
+  <span class="kdk-ask-bubble">ASK ME</span>
+
+</button>
+
+
+
     <section class="kdk-chat-window" id="kdk-chat-window" aria-label="KDKCE DCA AI Assistant" aria-live="polite" hidden>
       <header class="kdk-chat-header">
         <span class="kdk-chat-avatar"><img src="./assets/images/kdk_logo.png" alt="KDK College logo"></span>
@@ -40,7 +203,7 @@
       <div class="kdk-chat-toolbar"><button class="kdk-chat-clear" type="button">Clear conversation</button></div>
       <div class="kdk-chat-messages" role="log" aria-label="Conversation messages"></div>
       <form class="kdk-chat-form">
-        <input class="kdk-chat-input" type="text" maxlength="1200" autocomplete="off" placeholder="Ask about KDK College…" aria-label="Your message" required>
+        <input class="kdk-chat-input" type="text" maxlength="1200" autocomplete="off" placeholder="Ask about Department of Computer Application…" aria-label="Your message" required>
         <button class="kdk-chat-send" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none"><path d="m4 11 16-7-6 16-3.4-7.1L4 11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m10.6 12.9 4.2-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       </form>
       <div class="kdk-chat-notice">Answers are grounded in information available on this website.</div>
@@ -200,7 +363,7 @@
     messageList.replaceChildren();
     const welcome = document.createElement('div');
     welcome.className = 'kdk-chat-welcome';
-    welcome.textContent = welcomeText;
+    welcome.innerHTML = welcomeText;
     messageList.appendChild(welcome);
     const suggestionBox = document.createElement('div');
     suggestionBox.className = 'kdk-chat-suggestions';
@@ -218,6 +381,7 @@
   function setOpen(open) {
     if (!open) finishActiveAnimation();
     panel.hidden = !open;
+      launcher.classList.toggle('kdk-launcher-hidden', open);
     launcher.setAttribute('aria-expanded', String(open));
     launcher.setAttribute('aria-label', open ? 'Hide KDKCE DCA AI Assistant' : 'Open KDKCE DCA AI Assistant');
     if (open) input.focus();
