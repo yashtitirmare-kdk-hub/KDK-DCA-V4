@@ -21,7 +21,7 @@
   font: inherit;
 }
 
-.kdk-chat-launcher {
+/* .kdk-chat-launcher {
   position: fixed;
   right: max(22px, env(safe-area-inset-right));
   bottom: max(22px, env(safe-area-inset-bottom));
@@ -46,7 +46,7 @@
   box-shadow: 0 14px 34px rgba(13,77,148,.4), 0 0 0 7px rgba(23,105,194,.12);
 }
 
-.kdk-chat-launcher svg { width: 28px; height: 28px; }
+.kdk-chat-launcher svg { width: 28px; height: 28px; } */
 .kdk-chat-launcher:focus-visible,
 .kdk-chat-window button:focus-visible,
 .kdk-chat-window input:focus-visible,
@@ -151,4 +151,516 @@
 @media (prefers-reduced-motion: reduce) {
   .kdk-chat-launcher,.kdk-chat-typing-dots i { animation:none; }
   .kdk-chat-window,.kdk-chat-launcher { transition:none; }
+}
+
+
+
+
+
+/* Robot launcher */
+
+/* .kdk-chat-launcher {
+   --kdk-chat-blue: #1769c2;
+    --kdk-chat-blue-dark: #0d4d94;
+    --kdk-chat-ink: #13243a;
+    --kdk-chat-muted: #64748b;
+    --kdk-chat-line: #dbe5f0;
+    --kdk-chat-surface: #ffffff;
+     --robot-navy: #13243a;
+    --robot-blue: #1769c2;
+    --robot-sky: #79c9ff;
+
+    position: fixed;
+    right: 18px;
+    bottom: 16px;
+    z-index: 99999;
+
+    width: 115px;
+    height: 92px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--kdk-chat-ink);
+    cursor: pointer;
+
+    animation: kdk-float 3s ease-in-out infinite;
+    transition: .25s ease;
+}
+
+.kdk-chat-launcher:hover {
+     transform: translateY(-5px) scale(1.04);
+} */
+
+/* Robot */
+
+/* .kdk-robot {
+       display: block; 
+     position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 72px;
+    height: 82px;
+}
+
+.kdk-robot svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+filter: drop-shadow(0 3px 5px rgba(19,36,58,.16));
+    animation: kdk-robot-wave 3s ease-in-out infinite;
+} */
+
+/* Blinking eyes */
+
+/* .kdk-robot-eyes {
+  filter: drop-shadow(0 0 5px #79c9ff);
+    transform-origin: center;
+    animation: kdk-blink 4s infinite;
+} */
+
+/* Antenna glow */
+
+/* .robot-antenna {
+    filter: drop-shadow(0 0 5px #79c9ff);
+    animation: antenna-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes antenna-pulse {
+    0%, 100% { opacity: .7; }
+    50% { opacity: 1; }
+} */
+
+
+/* Speech bubble */
+
+/* .kdk-ask-bubble {
+    position: absolute;
+    top: 2px;
+    right: 0;
+
+    padding: 7px 10px;
+    border-radius: 10px 10px 10px 3px;
+    
+    background: #1769c2;
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .5px;
+
+    box-shadow: 0 4px 12px rgba(23,105,194,.22);
+
+    animation: kdk-bubble 2s ease-in-out infinite;
+}
+
+.kdk-ask-bubble::after {
+     content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 9px;
+
+    border-top: 7px solid var(--kdk-chat-blue);
+    border-top-color: #1769c2;
+    border-right: 8px solid transparent;
+} */
+
+/* Animations */
+
+/* @keyframes kdk-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes kdk-robot-wave {
+    0%, 100% {
+        transform: rotate(-2deg);
+    }
+
+    50% {
+        transform: rotate(2deg);
+    }
+}
+
+@keyframes kdk-blink {
+    0%, 44%, 48%, 100% {
+        transform: scaleY(1);
+    }
+
+    46% {
+        transform: scaleY(.12);
+    }
+}
+
+@keyframes kdk-bubble {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-3px) rotate(2deg);
+    }
+} */
+
+/* Mobile */
+
+/* @media(max-width:480px) {
+    .kdk-chat-launcher {
+        right: 10px;
+        bottom: 10px;
+        transform: scale(.9);
+        transform-origin: bottom right;
+    }
+} */
+
+/* Accessibility */
+
+/* @media(prefers-reduced-motion: reduce) {
+    .kdk-chat-launcher,
+    .kdk-chat-launcher * {
+        animation: none !important;
+        transition: none !important;
+    }
+} */
+
+
+
+
+
+/* =================================
+   KDKCE PREMIUM AI ROBOT LAUNCHER
+================================= */
+
+.kdk-chat-launcher {
+    --kdk-navy: #153963;
+    --kdk-blue: #1769c2;
+    --kdk-sky: #79c9ff;
+
+    position: fixed;
+    right: 18px;
+    bottom: 15px;
+    z-index: 99999;
+
+    width: 118px;
+    height: 105px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    cursor: pointer;
+    overflow: visible;
+
+    animation: kdk-float 3.5s ease-in-out infinite;
+}
+
+/* Robot */
+
+.kdk-robot {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 77px;
+    height: 87px;
+
+    display: block;
+
+    filter: drop-shadow(
+        0 5px 7px rgba(21,57,99,.20)
+    );
+
+    animation: kdk-robot-move 3.5s ease-in-out infinite;
+}
+
+.kdk-robot svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Animated eyes */
+
+.kdk-robot-eyes {
+    transform-origin: center;
+    animation: kdk-blink 4.5s infinite;
+}
+
+/* Antenna */
+
+.kdk-antenna {
+    animation: kdk-glow 2s ease-in-out infinite;
+}
+
+/* ASK ME bubble */
+
+.kdk-ask-bubble {
+    position: absolute;
+    top: 3px;
+    right: 0;
+
+    padding: 7px 11px;
+
+    border-radius: 12px 12px 12px 3px;
+
+    background: linear-gradient(
+        135deg,
+        #153963,
+        #1769c2
+    );
+
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    box-shadow:
+        0 4px 12px rgba(21,57,99,.24),
+        inset 0 1px 1px rgba(255,255,255,.2);
+
+    animation: kdk-bubble 2.5s ease-in-out infinite;
+}
+
+.kdk-ask-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 10px;
+
+    border-top: 7px solid #1769c2;
+    border-right: 8px solid transparent;
+}
+
+/* Animations */
+
+@keyframes kdk-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes kdk-robot-move {
+    0%, 100% {
+        transform: rotate(-1deg);
+    }
+
+    50% {
+        transform: rotate(2deg) translateY(-3px);
+    }
+}
+
+@keyframes kdk-blink {
+    0%, 44%, 48%, 100% {
+        transform: scaleY(1);
+    }
+
+    46% {
+        transform: scaleY(.12);
+    }
+}
+
+@keyframes kdk-glow {
+    0%, 100% {
+        opacity: .7;
+        filter: drop-shadow(0 0 2px #79c9ff);
+    }
+
+    50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 7px #79c9ff);
+    }
+}
+
+@keyframes kdk-bubble {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+/* Hover */
+
+.kdk-chat-launcher:hover .kdk-robot {
+    transform: translateY(-4px) scale(1.06);
+}
+
+.kdk-chat-launcher:hover .kdk-ask-bubble {
+    background: #1769c2;
+}
+
+/* Mobile */
+
+@media(max-width:480px) {
+    .kdk-chat-launcher {
+        right: 10px;
+        bottom: 10px;
+        transform: scale(.92);
+        transform-origin: bottom right;
+    }
+}
+
+/* Accessibility */
+
+@media(prefers-reduced-motion: reduce) {
+    .kdk-chat-launcher,
+    .kdk-chat-launcher *,
+    .kdk-robot {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* =================================
+   KDKCE RESPONSIVE ROBOT LAUNCHER
+================================= */
+
+#kdk-chat-root {
+    position: relative;
+    z-index: 999999;
+}
+
+#kdk-chat-root .kdk-chat-launcher {
+    position: fixed !important;
+
+    right: max(12px, env(safe-area-inset-right)) !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+
+    width: 118px !important;
+    height: 105px !important;
+
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    z-index: 999999 !important;
+    overflow: visible !important;
+
+    pointer-events: auto !important;
+}
+
+/* Robot visibility */
+
+#kdk-chat-root .kdk-robot {
+    display: block !important;
+    visibility: visible !important;
+
+    width: 77px;
+    height: 87px;
+}
+
+/* Tablet */
+
+@media screen and (min-width: 481px) and (max-width: 1024px) {
+    #kdk-chat-root .kdk-chat-launcher {
+        right: 18px !important;
+        bottom: 18px !important;
+
+        width: 112px !important;
+        height: 100px !important;
+    }
+
+    #kdk-chat-root .kdk-robot {
+        width: 74px;
+        height: 84px;
+    }
+}
+
+/* Mobile */
+
+@media screen and (max-width: 480px) {
+    #kdk-chat-root .kdk-chat-launcher {
+        right: 10px !important;
+        bottom: 12px !important;
+
+        width: 108px !important;
+        height: 96px !important;
+
+        transform: none !important;
+    }
+
+    #kdk-chat-root .kdk-robot {
+        width: 70px;
+        height: 80px;
+    }
+
+    #kdk-chat-root .kdk-ask-bubble {
+        top: 2px;
+        right: 0;
+        font-size: 10px;
+        padding: 6px 9px;
+    }
+}
+
+/* Small mobile */
+
+@media screen and (max-width: 360px) {
+    #kdk-chat-root .kdk-chat-launcher {
+        right: 6px !important;
+        bottom: 8px !important;
+
+        width: 100px !important;
+        height: 90px !important;
+    }
+
+    #kdk-chat-root .kdk-robot {
+        width: 65px;
+        height: 74px;
+    }
+}
+
+/* Keep launcher above page content */
+
+#kdk-chat-root .kdk-chat-launcher {
+    isolation: isolate;
+}
+
+
+/* Hide launcher when chat is open */
+
+#kdk-chat-root .kdk-chat-launcher.kdk-launcher-hidden {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Keep launcher visible when chat is closed */
+
+#kdk-chat-root .kdk-chat-launcher:not(.kdk-launcher-hidden) {
+    display: flex !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+/* Chat window */
+
+#kdk-chat-root .kdk-chat-window {
+    z-index: 999998;
+}
+
+#kdk-chat-root .kdk-chat-window[hidden] {
+    display: none !important;
 }
