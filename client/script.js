@@ -451,7 +451,7 @@ window.addEventListener("load", () => {
   }
 
   console.log(
-    "Department Of Computer Application, KDK College Nagpur, Website Initialized Successfully!"
+    "Department Of Computer Application, KDK College of Engineering, Nagpur, Website Initialized Successfully!"
   );
 
 });
@@ -527,7 +527,7 @@ document.querySelectorAll(".dropdown-trigger")
 
 
 // =====================================
-// WHY XYZ COLLEGE - SCROLL REVEAL
+// WHY KDKCE - SCROLL REVEAL
 // =====================================
 
 if (!CSS.supports("animation-timeline: view()")) {

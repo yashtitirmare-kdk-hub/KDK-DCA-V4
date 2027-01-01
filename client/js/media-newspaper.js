@@ -18,63 +18,71 @@
     const newspaperImages = [
 
         {
-            image: "../assets/extracted-slides/events/mediaCoverage/mediaCoverage-7.jpg",
+            image: "./assets/extracted-slides/events/mediaCoverage/mediaCoverage-7.jpg",
             title: "Department Media Coverage"
         },
         {
-            image: "../assets/extracted-slides/events/mediaCoverage/mediaCoverage-8.jpg",
+            image: "./assets/extracted-slides/events/mediaCoverage/mediaCoverage-8.jpg",
             title: "Student Achievement"
         },
         {
-            image: "../assets/extracted-slides/events/mediaCoverage/mediaCoverage-9.jpg",
+            image: "./assets/extracted-slides/events/mediaCoverage/mediaCoverage-9.jpg",
             title: "Institutional News"
         },
         {
-            image: "../assets/extracted-slides/events/mediaCoverage/mediaCoverage-10.jpg",
+            image: "./assets/extracted-slides/events/mediaCoverage/mediaCoverage-10.jpg",
             title: "Newspaper Recognition"
         },
         {
-            image: "../assets/extracted-slides/events/mediaCoverage/mediaCoverage-11.jpg",
+            image: "./assets/extracted-slides/events/mediaCoverage/mediaCoverage-11.jpg",
             title: "Student Success Story"
         },
         {
-            image: "../assets/extracted-slides/events/mediaCoverage/mediaCoverage-12.jpg",
+            image: "./assets/extracted-slides/events/mediaCoverage/mediaCoverage-12.jpg",
             title: "Academic Activities"
         },
         {
-            image: "../assets/extracted-slides/events/mediaCoverage/mediaCoverage-13.jpg",
+            image: "./assets/extracted-slides/events/mediaCoverage/mediaCoverage-13.jpg",
             title: "Department Achievement"
         },
         {
-            image: "../assets/extracted-slides/events/mediaCoverage/mediaCoverage-14.jpg",
+            image: "./assets/extracted-slides/events/mediaCoverage/mediaCoverage-14.jpg",
             title: "Press Coverage"
         },
         {
-            image: "../assets/extracted-slides/events/mediaCoverage/mediaCoverage-15.jpg",
+            image: "./assets/extracted-slides/events/mediaCoverage/mediaCoverage-15.jpg",
             title: "College News"
         },
+         {
+            image: "./assets/extracted-slides/events/mediaCoverage/mediaCoverage-16.jpg",
+            title: "Student Success Story"
+        },
+         {
+            image: "./assets/extracted-slides/events/mediaCoverage/mediaCoverage-17.jpg",
+            title: "Student Success Story"
+        },
         {
-            image: "../assets/extracted-slides/events/mediaCoverage/mediaCoverage-1.jpg",
+            image: "./assets/extracted-slides/events/mediaCoverage/mediaCoverage-1.jpg",
             title: "Student Recognition"
         },
         {
-            image: "../assets/extracted-slides/events/mediaCoverage/mediaCoverage-2.jpg",
+            image: "./assets/extracted-slides/events/mediaCoverage/mediaCoverage-2.jpg",
             title: "Student Recognition"
         },
         {
-            image: "../assets/extracted-slides/events/mediaCoverage/mediaCoverage-3.jpg",
+            image: "./assets/extracted-slides/events/mediaCoverage/mediaCoverage-3.jpg",
             title: "Student Recognition"
         },
         {
-            image: "../assets/extracted-slides/events/mediaCoverage/mediaCoverage-4.jpg",
+            image: "./assets/extracted-slides/events/mediaCoverage/mediaCoverage-4.jpg",
             title: "Student Recognition"
         },
         {
-            image: "../assets/extracted-slides/events/mediaCoverage/mediaCoverage-5.jpg",
+            image: "./assets/extracted-slides/events/mediaCoverage/mediaCoverage-5.jpg",
             title: "Student Recognition"
         },
         {
-            image: "../assets/extracted-slides/events/mediaCoverage/mediaCoverage-6.jpg",
+            image: "./assets/extracted-slides/events/mediaCoverage/mediaCoverage-6.jpg",
             title: "Student Recognition"
         }
 

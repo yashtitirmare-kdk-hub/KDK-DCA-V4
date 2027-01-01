@@ -263,7 +263,7 @@
 
 /* Photo Container & Clip-Path Reveal */
 .kdk-pa-photo-wrap {
-  position: relative;
+  /* position: relative;
   width: 100%;
   aspect-ratio: 4 / 4.25;
   border-radius: 12px;
@@ -272,7 +272,20 @@
   border: 1px solid rgba(23, 105, 194, 0.12);
   margin-bottom: 14px;
   clip-path: inset(10% 0 0 0 round 12px);
-  transition: clip-path 0.72s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--pa-delay, 0ms) + 80ms);
+  transition: clip-path 0.72s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--pa-delay, 0ms) + 80ms); */
+
+  position: relative;
+  width: 100%;
+  height: 250px;
+  aspect-ratio: auto;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #edf5ff;
+  border: 1px solid rgba(23, 105, 194, 0.12);
+  margin-bottom: 14px;
+
+  clip-path: none;
+  transition: box-shadow 0.35s ease;
 }
 
 .kdk-pa-card.is-visible .kdk-pa-photo-wrap {
@@ -283,32 +296,54 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
+  /* background: linear-gradient(
     180deg,
     rgba(16, 29, 51, 0) 58%,
     rgba(16, 29, 51, 0.22) 100%
-  );
+  ); */
+   background: transparent;
   opacity: 0;
   transition: opacity 0.35s ease;
   pointer-events: none;
 }
 
-.kdk-pa-card:hover .kdk-pa-photo-wrap::after {
-  opacity: 1;
+.kdk-pa-card:hover  {
+  opacity: 1;  
+}
+.kdk-pa-photo-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
 }
 
 .kdk-pa-photo {
-  width: 100%;
+  /* width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
   object-position: center 15%;
   transform: scale(1.03);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); */
+   width: 100%;
+  height: 100%;
+  display: block;
+
+  object-fit: contain;
+  object-position: center center;
+
+  transform: none;
+  transition: transform 0.45s ease;
 }
 
 .kdk-pa-card:hover .kdk-pa-photo {
-  transform: scale(1.09);
+  transform: scale(1.03);
+}
+
+/* Remove clipping animation */
+.kdk-pa-card.is-visible .kdk-pa-photo-wrap {
+  clip-path: none;
 }
 
 .kdk-pa-initials {
