@@ -161,7 +161,7 @@
           twigY: 24
         },
         {
-          name: 'Prof. Yash Titarmare',
+          name: 'Prof. Yash Titirmare',
           designation: 'Assistant Professor',
           department: 'Dept. of Computer Applications',
           qualification: 'MCA',

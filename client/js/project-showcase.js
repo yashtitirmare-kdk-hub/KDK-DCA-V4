@@ -31,7 +31,7 @@
     {
       id: 3,
       groupName: 'DIGITAL PIONEERS',
-      projectTitle: 'Online Payment Gateway',
+      projectTitle: 'Smart Water Quality Monitoring System',
       groupImage: 'assets/projects/groups/group-03.jpg',
       video: 'assets/projects/videos/project-03.mp4',
       poster: 'assets/projects/posters/project-03.jpg'
@@ -47,7 +47,7 @@
     {
       id: 5,
       groupName: 'VISION TECH',
-      projectTitle: 'AI-Based Healthcare Assistant',
+      projectTitle: 'Vision-Based Automated Waste Sorting',
       groupImage: 'assets/projects/groups/group-05.jpg',
       video: 'assets/projects/videos/project-05.mp4',
       poster: 'assets/projects/posters/project-05.jpg'

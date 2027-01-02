@@ -13,7 +13,6 @@
     'Who is the Vice-Principal?',
     'Who is the HOD of Computer Applications?',
     'Who are the MCA faculty members?',
-    'What is the highest placement package?',
     'Which companies recruit our students?',
     'Tell me about student projects.',
     'What courses are available?',
