@@ -437,8 +437,9 @@ const footerYear =
   document.querySelector(".footer-bottom");
 
 if (footerYear) {
-  footerYear.textContent =
-    "© 2026 Department of Computer Application, KDK College Of Engineering, Nagpur. All Rights Reserved.";
+  footerYear.innerHTML =
+    `© 2026 Department of Computer Application, KDK College Of Engineering, Nagpur. All Rights Reserved.<br>
+    Designed & Developed by <b> Prof. Tushar Raghorte.<b> `;
 }
 
 
